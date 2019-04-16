@@ -20,7 +20,9 @@ In this demo project we use avro for:
 
 ## Demo of a REST endpoint.
 
-Let's try to get some data:
+Start up the demo app as  described [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
+
+Let's try to get some data [from](http://127.0.0.1:8080/example/records?_Accept=application/json):
 
 ![json response](json-response.png "json response")
 

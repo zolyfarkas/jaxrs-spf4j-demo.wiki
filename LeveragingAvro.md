@@ -1,4 +1,4 @@
-# Leveraging avro.
+# Leveraging avro as a data format.
 
 Avro is one of the many new serialization formats that have been created in the last 20 years. for a good introductions and also a comparison between with probably the 2 most popular alternatives [see](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
 

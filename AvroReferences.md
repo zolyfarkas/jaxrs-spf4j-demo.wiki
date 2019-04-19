@@ -1,0 +1,223 @@
+# Avro references.
+
+## Avro introduction. 
+
+Avro is one of the many new serialization formats that have been created in the last 20 years. For a good introductions and also a comparison between with probably the 2 most popular alternatives [see](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
+
+## Why avro references?
+
+Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with"schema repositories". Schema repositories as solutions for this problem. A schema repository basically maintain a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a large schema. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
+
+## Using maven as a schema repository.
+
+Maven is one piece of technology out there that basically does this for java artifacts (binaries, source, javadoc...). There is no reason why maven could not fit the bill for  schema's, and I would argue that it might prove to be a more convenient solution than alternatives.
+
+Here is some of the advantages I see:
+
+ * No new piece of infra needed. (you most likely already have a maven instance)
+ * Proven scalability.
+ * Dependency management that allows schema re-use.
+ * Addresssing + versioning model.
+ * Plugin architecture that allows developing custom plugins. (avrodoc, avro quality checks....) 
+
+## The schema development lifecycle.
+
+### The format
+
+Although avro schema's can be written in JSON, most humans will prefer the [avro IDL](https://avro.apache.org/docs/current/idl.html).
+
+### The version control.
+
+Like with any piece of software, schema's should be developed using [version control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control). You can also benefit from a code review workflow like Gerrit, Gihub PRs. ([see](https://github.com/zolyfarkas/core-schema) for a sample schema project)
+ 
+### The project structure.
+```
+/pom.xml -- your maven  project file
+/src/main/avro -- your avro schema files.
+```
+your pom.xml will be as simple as:
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.spf4j.avro</groupId>
+  <artifactId>core-schema</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0</version>
+  <name>${project.artifactId}-${project.version}</name>
+  <description>An example schema project</description>
+  <parent>
+    <groupId>org.spf4j.avro</groupId>
+    <artifactId>schema-parent-pom</artifactId>
+    <version>0.21</version>
+  </parent>
+
+  <properties>
+    <scm.url>https://github.com/zolyfarkas/core-schema</scm.url>
+    <avro.allowUndefinedLogicalTypes>false</avro.allowUndefinedLogicalTypes>
+    <avro.validator.validFieldNames>ts,id</avro.validator.validFieldNames>
+  </properties>
+
+  <scm>
+    <connection>${scm.connection}</connection>
+    <developerConnection>${scm.connection}</developerConnection>
+    <url>${scm.url}</url>
+    <tag>core-schema-0.10</tag>
+  </scm>
+  
+  <!-- add any other schema projects you want to re-use
+   as normal maven dependencies here -->
+ 
+</project>
+
+```
+
+### The project build lifecle
+
+Additional to the standard JAR lifecycle the following is being executed:
+
+```
+<phases>
+ <!-- make available all dependend avro idl,avsc,avpr in target/dependencies -->
+ <initialize>org.spf4j:maven-avro-schema-plugin:avro-dependencies</initialize>
+ <!-- generate the java classes (/target/generated-sources/avro),
+      the avsc files (/target/generated-sources/avsc) for all named schemas,
+      attach a mvnId property to all schema's to  uniquely identify them -->
+ <generate-sources>org.spf4j:maven-avro-schema-plugin:avro-compile</generate-sources>
+ 
+ <!-- generate avrodoc (https://zolyfarkas.github.io/core-schema/avrodoc.html#/) -->
+ <process-classes>maven-antrun-plugin...</process-classes>
+ <!-- validate the schemas:
+ 	 for forwards and backwards compatibility
+ 	 for naming conventions, documentation
+ 	 custom validators -->
+ <test>org.spf4j:maven-avro-schema-plugin:avro-validate</test>
+ <!-- Additionally to the java classes  being packaged in a jar, 
+ 	the avro sources (idl + avsc) will be added to the jar, also also published 
+ 	separately  -->
+ <prepare-package>org.spf4j:maven-avro-schema-plugin:avro-package</prepare-package>
+ <!-- publish avrodoc to maven and/or scm (gh-pages)-->
+</phases>
+```
+
+### Versioning.
+
+Versioning is identical with the versioning of any other maven project. During the build process every names schema is "stamped" with a unique identifier. The format  of the unique identifier is: [groupId]:[artifactId]:[version]:[localId]. An example id is: "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"
+
+org.spf4j.demo:jaxrs-spf4j-demo-schema uniquely identifies the schema package, and the localId can be resolved from the schema_index.properties file that is added to the package:
+
+```
+#the package coordinates
+_pkg=org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3
+#local id to schema name mapping.
+0=org.spf4j.demo.avro.DemoRecord
+1=org.spf4j.demo.avro.MetaData
+2=org.spf4j.demo.avro.DemoRecordInfo
+
+```
+
+### Avro schema references in avro schemas.
+
+Currently avro avsc does not have the concept of schema references, but I really feel that this is something that will need to be eventiually added to the avro spec.
+
+Let's say we have the following schema:
+
+```
+{"type":"array","items":
+{
+  "type": "record",
+  "name": "DemoRecordInfo",
+  "namespace": "org.spf4j.demo.avro",
+  "doc": "A record with metadata",
+  "fields": [{
+      "name": "demoRecord",
+      "type": {
+        "type": "record",
+        "name": "DemoRecord",
+        "doc": "A demo record",
+        "fields": [{
+            "name": "id",
+            "type": "string",
+            "doc": "id",
+            "default": ""
+          }, {
+            "name": "name",
+            "type": "string",
+            "doc": "record name",
+            "default": ""
+          }, {
+            "name": "description",
+            "type": "string",
+            "doc": "record description",
+            "default": ""
+          }],
+        "sourceIdl": "target/avro-sources/demo.avdl:6:61",
+        "beta": "",
+        "mvnId": "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:0"
+      },
+      "doc": "demo record"
+    }, {
+      "name": "metaData",
+      "type": {
+        "type": "record",
+        "name": "MetaData",
+        "doc": "meta data",
+        "fields": [{
+            "name": "lastAccessed",
+            "type": {
+              "type": "string",
+              "logicalType": "instant"
+            },
+            "doc": "last accessed"
+          }, {
+            "name": "lastAccessedBy",
+            "type": "string",
+            "doc": "user that last accessed record"
+          }, {
+            "name": "lastModified",
+            "type": {
+              "type": "string",
+              "logicalType": "instant"
+            },
+            "doc": "last modified"
+          }, {
+            "name": "lastModifiedBy",
+            "type": "string",
+            "doc": "user that last modified record"
+          }, {
+            "name": "asOf",
+            "type": {
+              "type": "string",
+              "logicalType": "instant"
+            },
+            "doc": "information time"
+          }],
+        "sourceIdl": "target/avro-sources/demo.avdl:18:61",
+        "beta": "",
+        "mvnId": "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:1"
+      },
+      "doc": "record metaData"
+    }],
+  "sourceIdl": "target/avro-sources/demo.avdl:33:61",
+  "beta": "",
+  "mvnId": "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"
+}}
+```
+
+As you can see the array elem type has been stamped by the build process with:
+"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2", one way we could describe the above schema would be:
+
+```
+{"type":"array",
+ "items":
+  {"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}
+}
+```
+
+This would make this also usable in HTTP headers to desribe avro content schema like:
+
+```
+Content-Length: 220
+content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
+Content-Type: application/avro
+```
+

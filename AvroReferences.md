@@ -1,12 +1,12 @@
-# Avro references.
+# Avro schema references.
 
-## Avro introduction. 
+## Introduction. 
 
 Avro is one of the many new serialization formats that have been created in the last 20 years. For a good introductions and also a comparison between with probably the 2 most popular alternatives [see](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
 
 ## Why avro references?
 
-Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with"schema repositories". Schema repositories as solutions for this problem. A schema repository basically maintain a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a large schema. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
+Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with "schema registries" as solutions for this problem. ([see](https://aseigneurin.github.io/2018/08/02/kafka-tutorial-4-avro-and-schema-registry.html) for an example) A schema repository basically maintain a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a larger schema definition. A communication participant, will resolve the id to the actual schema definition using the schema repository and cache them. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
 
 ## Using maven as a schema repository.
 
@@ -221,3 +221,31 @@ content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo
 Content-Type: application/avro
 ```
 
+In the [avro fork](https://github.com/zolyfarkas/avro) there is a implementation for above where the "$ref" json attribute is used to represent a avro schema reference. These references are resolved  by pluggable  "SchemaResolvers". 
+
+Since we use maven as a sschema repository, it is pretty easy to implement a resolver using maven aether: [spf4j-maven-schema-resolver](https://github.com/zolyfarkas/spf4j/tree/master/spf4j-maven-schema-resolver)
+
+it is as simple to use as:
+
+```
+File localRepo = new File(System.getProperty("user.home"), ".m2/repository");
+RemoteRepository bintray = new RemoteRepository.Builder("central", "default",
+            "https://dl.bintray.com/zolyfarkas/core")
+            .build();
+
+MavenSchemaResolver resolver = new MavenSchemaResolver(Collections.singletonList(bintray),
+            localRepo, null, "jar");
+SchemaResolvers.registerDefault(resolver);
+            
+```
+
+For where maven aether is not the ideal thing to have in your dependency tree there is also a JAX-RS client based implementation: [spf4j-jaxrs-client](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-client)
+
+which is as simple to use as:
+
+```
+SchemaClient resolver = new SchemaClient(new URI("https://dl.bintray.com/zolyfarkas/core"));
+SchemaResolvers.registerDefault(resolver);
+```
+
+Both implementations will resolve schema references pretty much the same way.

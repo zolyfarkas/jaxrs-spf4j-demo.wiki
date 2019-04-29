@@ -24,7 +24,7 @@ Start up the demo app as  described [at](https://github.com/zolyfarkas/jaxrs-spf
 
 Let's try to get some data [from](http://127.0.0.1:8080/example/records?_Accept=application/json):
 
-![json response](json-response.png "json response")
+![images](json-response.png "json response")
 
 As you can observe the writer schema info is provided by the content-schema HTTP header:
 
@@ -59,3 +59,24 @@ All the above is magically served by a endpoint definition like:
 ```
 
 This functionality is implemented by the [spf4j avro feature](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-client/src/main/java/org/spf4j/jaxrs/common/providers/avro/AvroFeature.java) and leverages [Avro references](AvroReferences.md)
+
+## Why avro for logs?
+
+* structure. No need to write custom parsers. [See](https://zolyfarkas.github.io/core-schema/avrodoc.html#/schema/org%2Fspf4j%2Fbase%2Favro%2FLogRecord.avsc/org.spf4j.base.avro.LogRecord) for the record structure.
+* efficiency. smaller in size due to binary format, and built in compression.
+
+An example of how to use avro for logs (leverages [spf4j-logback](https://github.com/zolyfarkas/spf4j-logback) and [spf4j-jaxrs-actuator](https://github.com/zolyfarkas/spf4j-jaxrs)) is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
+
+Show latest logs in text format:
+
+![images](text-logs.png "json response")
+
+Show latest logs in JSON format:
+
+![images](json-logs.png "json response")
+
+Browse cluster log files:
+
+![images](log-files-cluster-node.png "json response")
+![images](log-files-cluster-node.png "json response")
+![images](log-files-cluster-node-download.png "json response")

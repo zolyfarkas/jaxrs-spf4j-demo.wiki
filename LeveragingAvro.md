@@ -78,5 +78,11 @@ Show latest logs in JSON format:
 Browse cluster log files:
 
 ![images](images/log-files-cluster.png "log files cluester")
+
+Show all Log files from a particular node:
+
 ![images](images/log-files-cluster-node.png "log files cluster node")
+
+Download a log file:
+
 ![images](images/log-files-cluster-node-download.png "download log file")

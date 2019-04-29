@@ -24,7 +24,7 @@ Start up the demo app as  described [at](https://github.com/zolyfarkas/jaxrs-spf
 
 Let's try to get some data [from](http://127.0.0.1:8080/example/records?_Accept=application/json):
 
-![images](json-response.png "json response")
+![images](images/json-response.png "json response")
 
 As you can observe the writer schema info is provided by the content-schema HTTP header:
 
@@ -69,14 +69,14 @@ An example of how to use avro for logs (leverages [spf4j-logback](https://github
 
 Show latest logs in text format:
 
-![images](text-logs.png "json response")
+![images](images/text-logs.png "text logs")
 
 Show latest logs in JSON format:
 
-![images](json-logs.png "json response")
+![images](images/json-logs.png "json logs")
 
 Browse cluster log files:
 
-![images](log-files-cluster-node.png "json response")
-![images](log-files-cluster-node.png "json response")
-![images](log-files-cluster-node-download.png "json response")
+![images](images/log-files-cluster.png "log files cluester")
+![images](images/log-files-cluster-node.png "log files cluster node")
+![images](images/log-files-cluster-node-download.png "download log file")

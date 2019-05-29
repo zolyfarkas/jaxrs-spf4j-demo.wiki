@@ -58,6 +58,10 @@ All the above is magically served by a endpoint definition like:
   List<DemoRecordInfo> getRecords();
 ```
 
+Having your Open api descriptor and ui can also be out of the box:
+
+![images](images/openapi-ui.png "openapi ui")
+
 This functionality is implemented by the [spf4j avro feature](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-client/src/main/java/org/spf4j/jaxrs/common/providers/avro/AvroFeature.java) and leverages [Avro references](AvroReferences.md)
 
 ## Why avro for logs?
@@ -79,7 +83,7 @@ As you can see every stdout/stderr log line is wrapped into a json object, which
 
 To overcome theese limitations, your logging backend can be configured to log to the kubernetes host log folder, and your logs can take 5-10 times less disk space which should increase your logging efficiency significantly.
 
-A good example for this is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo). In this example, the service can serve its own logs (cluster level), which reduces the need of a log aggragator like splunk. Actually I think deploying a log service to serve the logs from where they are and avoid data movement will result in a significantly more scalable system.
+A good example for this is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo). In this example, the service can serve its own logs (cluster level), which reduces the need of a log aggragator like splunk. Actually I think deploying a log service(aggregator) to serve the logs from where they are and avoid data movement will result in a significantly more scalable system.
 
 Here are some examples of what can you do:
 

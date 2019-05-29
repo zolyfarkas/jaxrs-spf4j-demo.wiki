@@ -67,6 +67,22 @@ This functionality is implemented by the [spf4j avro feature](https://github.com
 
 An example of how to use avro for logs (leverages [spf4j-logback](https://github.com/zolyfarkas/spf4j-logback) and [spf4j-jaxrs-actuator](https://github.com/zolyfarkas/spf4j-jaxrs)) is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
 
+As you might observe logs are written to the console, and that is on purpose. Although logging to console is what is being recommended in most literature, there are disadvantages to it. The console output is limited to text format which leads to ineficiency (large size) compounded by json wrapping and loss of structure (various libraries will write there in various formats).
+
+here is a stdout log line example from a kubernetes node:
+
+```
+{"log":"SLF4J: A number (2) of logging calls during the initialization phase have been intercepted and are\n","stream":"stderr","time":"2019-05-29T01:34:59.1306243Z"}
+{"log":"SLF4J: now being replayed. These are subject to the filtering rules of the underlying logging system.\n","stream":"stderr","time":"2019-05-29T01:34:59.1307042Z"}
+```
+As you can see every stdout/stderr log line is wrapped into a json object, which not only adds extra overhead to you rmessages, it also obscures their structure.
+
+To overcome theese limitations, your logging backend can be configured to log to the kubernetes host log folder, and your logs can take 5-10 times less disk space which should increase your logging efficiency significantly.
+
+A good example for this is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo). In this example, the service can serve its own logs (cluster level), which reduces the need of a log aggragator like splunk. Actually I think deploying a log service to serve the logs from where they are and avoid data movement will result in a significantly more scalable system.
+
+Here are some examples of what can you do:
+
 Show latest logs in text format:
 
 ![images](images/text-logs.png "text logs")
@@ -74,6 +90,10 @@ Show latest logs in text format:
 Show latest logs in JSON format:
 
 ![images](images/json-logs.png "json logs")
+
+Show request logs where exec time exceeds a value:
+
+![images](images/json-logs-filtered.png "filtered logs")
 
 Browse cluster log files:
 

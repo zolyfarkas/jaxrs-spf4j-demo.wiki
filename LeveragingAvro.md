@@ -1,4 +1,4 @@
-# Leveraging avro as a data format.
+# Leveraging avro as a data format
 
 Avro is one of the many new serialization formats that have been created in the last 20 years. for a good introductions and also a comparison between with probably the 2 most popular alternatives [see](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
 
@@ -7,7 +7,7 @@ In this demo project we use avro for:
 * wire format.
 * log format.
 
-## Why avro for wire format?
+## Why avro for wire format
 
 1. Multiple encodings support:
    * binary for efficiency.
@@ -18,7 +18,7 @@ In this demo project we use avro for:
 4. Multiple language support.
 5. Open source.
 
-## Demo of a REST endpoint.
+## Demo of a REST endpoint
 
 Start up the demo app as  described [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
 
@@ -28,7 +28,7 @@ Let's try to get some data [from](http://127.0.0.1:8080/example/records?_Accept=
 
 As you can observe the writer schema info is provided by the content-schema HTTP header:
 
-```
+```text
 Content-Length: 505
 content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 Content-Type: application/avro-x+json;charset=UTF-8
@@ -36,7 +36,7 @@ Content-Type: application/avro-x+json;charset=UTF-8
 
 removing ?_Accept=application/json will yield the more efficient binary response:
 
-```
+```text
 Content-Length: 220
 content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 Content-Type: application/avro
@@ -44,7 +44,7 @@ Content-Type: application/avro
 
 If we would desire the data in CSV format, since this endpoint is compliant we can use: ?_Accept=text/csv
 
-```
+```text
 Content-Length: 376
 content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 Content-Type: text/csv;fmt=avro;charset=UTF-8
@@ -52,7 +52,7 @@ Content-Type: text/csv;fmt=avro;charset=UTF-8
 
 All the above is magically served by a endpoint definition like:
 
-```
+```java
   @GET
   @Produces(value = {"application/avro", "application/avro-x+json", "application/octet-stream", "application/json", "text/csv"})
   List<DemoRecordInfo> getRecords();
@@ -75,10 +75,11 @@ As you might observe logs are written to the console, and that is on purpose. Al
 
 here is a stdout log line example from a kubernetes node:
 
-```
+```json
 {"log":"SLF4J: A number (2) of logging calls during the initialization phase have been intercepted and are\n","stream":"stderr","time":"2019-05-29T01:34:59.1306243Z"}
 {"log":"SLF4J: now being replayed. These are subject to the filtering rules of the underlying logging system.\n","stream":"stderr","time":"2019-05-29T01:34:59.1307042Z"}
 ```
+
 As you can see every stdout/stderr log line is wrapped into a json object, which not only adds extra overhead to you rmessages, it also obscures their structure.
 
 To overcome theese limitations, your logging backend can be configured to log to the kubernetes host log folder, and your logs can take 5-10 times less disk space which should increase your logging efficiency significantly.

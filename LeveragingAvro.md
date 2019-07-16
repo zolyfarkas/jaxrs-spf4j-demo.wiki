@@ -84,7 +84,7 @@ As you can see every stdout/stderr log line is wrapped into a json object, which
 
 To overcome theese limitations, your logging backend can be configured to log to the kubernetes host log folder, and your logs can take 5-10 times less disk space which should increase your logging efficiency significantly.
 
-A good example for this is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo). In this example, the service can serve its own logs (cluster level), which reduces the need of a log aggragator like splunk. Actually I think deploying a log service(aggregator) to serve the logs from where they are and avoid data movement will result in a significantly more scalable system.
+A good example for this is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo). In this example, the service can serve its own logs (cluster level), which reduces the need of a log aggregator like splunk. Actually I think deploying a log service(aggregator) to serve the logs from where they are and avoid data movement will result in a significantly more scalable system.
 
 Here are some examples of what can you do:
 

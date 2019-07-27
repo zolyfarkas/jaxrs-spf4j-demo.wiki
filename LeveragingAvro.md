@@ -22,7 +22,7 @@ In this demo project we use avro for:
 
 Start up the demo app as  described [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
 
-Let's try to get some data [from](http://127.0.0.1:8080/example/records?_Accept=application/json):
+Let's try to get some data [from](http://demo.spf4j.org/example/records?_Accept=application/json):
 
 ![images](images/json-response.png "json response")
 
@@ -34,7 +34,7 @@ content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo
 Content-Type: application/avro-x+json;charset=UTF-8
 ```
 
-removing ?_Accept=application/json will yield the more efficient binary response:
+removing [?_Accept=application/json](http://demo.spf4j.org/example/records) will yield the more efficient binary response:
 
 ```text
 Content-Length: 220
@@ -42,7 +42,7 @@ content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo
 Content-Type: application/avro
 ```
 
-If we would desire the data in CSV format, since this endpoint is compliant we can use: ?_Accept=text/csv
+If we would desire the data in CSV format, since this endpoint is compliant we can use: [?_Accept=text/csv](http://demo.spf4j.org/example/records?_Accept=text/csv)
 
 ```text
 Content-Length: 376

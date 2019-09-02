@@ -5,9 +5,9 @@ Although some [articles](https://dzone.com/articles/7-reasons-i-do-not-use-jax-r
 Not only you can go the way of Eclipse microprofiles, and have health, metrics, etc readily available in you application, it is trivial to build your own using JAX-RS, and this article will provide you an example for an actuator with the folowing endpoints:
 
 * /info - to serve basic informations about your application.
+* /apiBrowser - to browse you api documentation and try it out.
 * /logs - to serve you application logs.
 * /health - to serve your app health status.
-* /apiBrowser - to brose you api.
 * /jmx - a REST-ful adapter to your app JMX api.
 
 What is special about all of the above?
@@ -42,15 +42,101 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
 ## The features
 
-### [The apiBrowser](http://demo.spf4j.org/apiBrowser)
+### [The Info endpoint](https://demo.spf4j.org/info/cluster)
+
+  This endpoitn provides basic application information like:
+
+```json
+{
+  "appInfo": {
+    "name": "jaxrs-spf4j-demo",
+    "description": "A Jax-Rs REST service demo app",
+    "site": "https://github.com/zolyfarkas/jaxrs-spf4j-demo"
+   },
+   "processes": [
+      {
+        "instanceId": "1@jaxrs-spf4j-demo-b749b8d4-fgmj5:36d0305",
+        "name": "1@jaxrs-spf4j-demo-b749b8d4-fgmj5",
+        "hostName": "jaxrs-spf4j-demo-b749b8d4-fgmj5",
+        "processId": 1,
+        "jreVersion": "11.0.4",
+        "appVersion": "0.7-SNAPSHOT",
+        "buildId": "319657b73031a3ceda3a0fc5cd4df59a2eee6e53",
+        "buildTimeStamp": "2019-08-29T15:08:06Z",
+        "networkServices": [
+        {
+        "name": "http",
+        "port": 8080,
+        "netProtocol": "TCP"
+        }
+        ]
+      },
+      {
+        "instanceId": "1@jaxrs-spf4j-demo-b749b8d4-dg5m8:36d88c6",
+        "name": "1@jaxrs-spf4j-demo-b749b8d4-dg5m8",
+        "hostName": "jaxrs-spf4j-demo-b749b8d4-dg5m8",
+        "processId": 1,
+        "jreVersion": "11.0.4",
+        "appVersion": "0.7-SNAPSHOT",
+        "buildId": "319657b73031a3ceda3a0fc5cd4df59a2eee6e53",
+        "buildTimeStamp": "2019-08-29T15:08:06Z",
+        "networkServices": [
+        {
+        "name": "http",
+        "port": 8080,
+        "netProtocol": "TCP"
+        }
+        ]
+      }
+]
+}
+```
+
+### [The apiBrowser](https://demo.spf4j.org/apiBrowser)
 
   This endpoint serves you the swagger UI, and allows you to see the documentation of your application endpoints along with your actuatero enpoints.
 
-### [The logs endpoint](http://demo.spf4j.org/logs/cluster)
+### [The logs endpoint](https://demo.spf4j.org/logs/cluster)
 
-  The logs of your app have never been so easy to access. aggregated across the cluster filterable, all without a log aggregator. Reducing the data movement in your system will make your system more scalable and more performant.
+  The logs of your app have never been so easy to access. aggregated across the cluster, filterable, all without a log aggregator. Reducing the data movement in your system will make your system more scalable and more performant. This approach used together with a log aggregator can give you more flexibility on how you can setup your operations.
 
-  
+  ![images](images/LoggingArchitecture.svg "Logging archiitecture")
+
+  Here is how you can retrieve your non-operational logs [/logs/cluster](https://demo.spf4j.org/logs/cluster?filter=!(log.logger%20like%20".*actuator.*"))
+
+  You can also get all you [profiled request data](https://demo.spf4j.org/logs/cluster?_Accept=application/json&filter=log.stackSamples.length!=0).
+
+  You can use the spf4j-ui to visualize the profile data like:
+
+  ![images](images/Spf4jLoadProfiles.png "Load profile data from logs")
+
+  ![images](images/Spf4jGraphProfiles.png "Visualize profile data from logs")
+
+  You can also aceess the raw log files via the [/logFiles/cluster](https://demo.spf4j.org/logFiles/cluster) endpoint.
+
+### The health endpoint
+
+  The health point allows you to run some health checks in order to provide informations about your system health to monitoring systems (like kubernetes liveness or readyness probes).
+
+  The health actuator ships ith some default checks like:
+
+* cluster check: runs the heath checks for all your cluster memebers.
+* deadlock check: runs a thread deadlock check on your jvm.
+
+  You can also register you application specific heath checks by simply creating a heath check registration like:
+
+  ```java
+      bind(HealthCheck.Registration.from("custom", new MyCustomCheck()))
+            .to(HealthCheck.Registration.class);
+  ```
+
+### The JMX interface.
+
+  This is a REST-ful adapter to your standard JMX operations.
+  [See](https://demo.spf4j.org/apiBrowser/index.html#/default/getClusterNodes) for the API docs.
+
+
+
 
 
 

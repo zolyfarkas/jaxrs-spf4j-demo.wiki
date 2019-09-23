@@ -1,11 +1,9 @@
 # Another Actuator for JAX-RS
 
-Although some [articles](https://dzone.com/articles/7-reasons-i-do-not-use-jax-rs-in-spring-boot-web-a) suggest that acutator is available only with Spring REST, this is not accurate.
-
-Not only you can go the way of Eclipse microprofiles, and have health, metrics, etc readily available in you application, it is trivial to build your own using JAX-RS, and this article will provide you an example for an actuator with the folowing endpoints:
+A JAX-RS actuator is a collection of REST endpoints that help operating your microservice. When using JAX-RS one of the ways to leverage eclipse microprofile distributions (like openliberty.io), and have health, metrics, etc readily available in your application. However if you prefer to be in control (or don't think 100+Mb is justified for this), it is trivial to build your own using JAX-RS, and this article will provide you an example on how you can do that with the folowing endpoints:
 
 * /info - to serve basic informations about your application.
-* /apiBrowser - to browse you api documentation and try it out.
+* /apiBrowser - to browse you api documentation (Open API) and try it out.
 * /logs - to serve you application logs.
 * /health - to serve your app health status.
 * /jmx - a REST-ful adapter to your app JMX api.
@@ -13,7 +11,7 @@ Not only you can go the way of Eclipse microprofiles, and have health, metrics, 
 What is special about all of the above?
 
 * json and binary support on all rest endpoints. (depending on your Accept header)
-* all enpoints are cluster aware. (you can see ann agregated view of all your logs for all the nodes, access JMX from all your nodes, health with cluster level health checks...)
+* all endpoints are cluster aware. (you can see ann agregated view of all your logs for all the nodes, access JMX from all your nodes, health with cluster level health checks...)
 
 ## Getting started
 
@@ -94,13 +92,13 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
 ### [The apiBrowser](https://demo.spf4j.org/apiBrowser)
 
-  This endpoint serves you the swagger UI, and allows you to see the documentation of your application endpoints along with your actuatero enpoints.
+  This endpoint serves you the swagger UI, and allows you to see the documentation of your application endpoints along with your actuator enpoints.
 
 ### [The logs endpoint](https://demo.spf4j.org/logs/cluster)
 
   The logs of your app have never been so easy to access. aggregated across the cluster, filterable, all without a log aggregator. Reducing the data movement in your system will make your system more scalable and more performant. This approach used together with a log aggregator can give you more flexibility on how you can setup your operations.
 
-  ![images](images/LoggingArchitecture.svg "Logging archiitecture")
+  ![images](images/LoggingArchitecture.svg "Logging architecture")
 
   Here is how you can retrieve your non-operational logs [/logs/cluster](https://demo.spf4j.org/logs/cluster?filter=!(log.logger%20like%20".*actuator.*"))
 

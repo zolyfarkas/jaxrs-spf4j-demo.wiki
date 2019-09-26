@@ -1,4 +1,4 @@
-# Avro schema references.
+# Avro schema references and schema repositories
 
 ## Introduction
 
@@ -6,11 +6,11 @@ Avro is one of the many new serialization formats that have been created in the 
 
 ## Why avro references
 
-Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with "schema registries" as solutions for this problem. ([see](https://aseigneurin.github.io/2018/08/02/kafka-tutorial-4-avro-and-schema-registry.html) for an example) A schema repository basically maintain a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a larger schema definition. A communication participant, will resolve the id to the actual schema definition using the schema repository and cache them. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
+Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with "schema registries" as solutions for this problem. ([see](https://aseigneurin.github.io/2018/08/02/kafka-tutorial-4-avro-and-schema-registry.html) for an example) A schema registry basically maintains a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a larger schema definition. A communication participant, will resolve the id to the actual schema definition using the schema repository and a local cache. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
 
 ## Using maven as a schema repository
 
-Maven is one piece of technology out there that basically does this for java artifacts (binaries, source, javadoc...). There is no reason why maven could not fit the bill for  schema's, and I would argue that it might prove to be a more convenient solution than alternatives.
+Maven is one piece of technology out there that basically does this for java artifacts (binaries, source, javadoc...). There is no reason why maven could not fit the bill for schema's, and I would argue that it is the best choice for a lot of use cases.
 
 Here is some of the advantages I see:
 
@@ -20,7 +20,7 @@ Here is some of the advantages I see:
 * Addresssing + versioning model.
 * Plugin architecture that allows developing custom plugins. (avrodoc, avro quality checks....)
 
-## The schema development lifecycle
+## Schema development with maven
 
 ### The format
 
@@ -28,7 +28,7 @@ Although avro schema's can be written in JSON, most humans will prefer the [avro
 
 ### The version control
 
-Like with any piece of software, schema's should be developed using [version control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control). You can also benefit from a code review workflow like Gerrit, Gihub PRs. ([see](https://github.com/zolyfarkas/core-schema) for a sample schema project)
+Like with any piece of software, schema's should be developed using [version control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control). You can also benefit from a code review workflow like Gerrit, PRs. ([see](https://github.com/zolyfarkas/core-schema) for a sample schema project)
 
 ### The project structure
 
@@ -37,7 +37,7 @@ Like with any piece of software, schema's should be developed using [version con
 /src/main/avro -- your avro schema files.
 ```
 
-your pom.xml will be as simple as:
+your pom.xml can be as simple as:
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -51,13 +51,11 @@ your pom.xml will be as simple as:
   <parent>
     <groupId>org.spf4j.avro</groupId>
     <artifactId>schema-parent-pom</artifactId>
-    <version>0.21</version>
+    <version>LATEST</version>
   </parent>
 
   <properties>
     <scm.url>https://github.com/zolyfarkas/core-schema</scm.url>
-    <avro.allowUndefinedLogicalTypes>false</avro.allowUndefinedLogicalTypes>
-    <avro.validator.validFieldNames>ts,id</avro.validator.validFieldNames>
   </properties>
 
   <scm>
@@ -69,7 +67,6 @@ your pom.xml will be as simple as:
   
   <!-- add any other schema projects you want to re-use
    as normal maven dependencies here -->
- 
 </project>
 
 ```
@@ -86,7 +83,6 @@ Additional to the standard JAR lifecycle the following is being executed:
       the avsc files (/target/generated-sources/avsc) for all named schemas,
       attach a mvnId property to all schema's to  uniquely identify them -->
  <generate-sources>org.spf4j:maven-avro-schema-plugin:avro-compile</generate-sources>
- 
  <!-- generate avrodoc (https://zolyfarkas.github.io/core-schema/avrodoc.html#/) -->
  <process-classes>maven-antrun-plugin...</process-classes>
  <!-- validate the schemas:
@@ -104,7 +100,7 @@ Additional to the standard JAR lifecycle the following is being executed:
 
 ### Versioning
 
-Versioning is identical with the versioning of any other maven project. During the build process every names schema is "stamped" with a unique identifier. The format  of the unique identifier is: [groupId]:[artifactId]:[version]:[localId]. An example id is: "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"
+Versioning is identical with the versioning of any other maven project. During the build process every named schema is "stamped" with a unique identifier. The format  of the unique identifier is: [groupId]:[artifactId]:[version]:[localId]. An example id is: "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"
 
 org.spf4j.demo:jaxrs-spf4j-demo-schema uniquely identifies the schema package, and the localId can be resolved from the schema_index.properties file that is added to the package:
 
@@ -118,7 +114,7 @@ _pkg=org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3
 
 ```
 
-### Avro schema references in avro schemas.
+### Avro schema references in avro schemas
 
 Currently avro avsc does not have the concept of schema references, but I really feel that this is something that will need to be eventiually added to the avro spec.
 
@@ -216,19 +212,33 @@ As you can see the array elem type has been stamped by the build process with:
 }
 ```
 
-This would make this also usable in HTTP headers to desribe avro content schema like:
+This makes the schema json small, however to the schema parser will need to be able to resolve the "$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2" reference.
+
+This size reduction make it possible to use schemas in HTTP headers to describe avro content schema like:
 
 ```text
 Content-Length: 220
-content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
+Content-Schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 Content-Type: application/avro
 ```
 
-In the [avro fork](https://github.com/zolyfarkas/avro) there is a implementation for above where the "$ref" json attribute is used to represent a avro schema reference. These references are resolved  by pluggable  "SchemaResolvers".
+this also makes it more efficient to implement a "any" logical type like:
+
+```avdl
+@logicalType("any")
+record {
+  /** the object schema */
+  string schema;
+  /** the avro biinary serialized object*/
+  bytes object
+}
+```
+
+In the [avro fork](https://github.com/zolyfarkas/avro) there is a implementation for schema references. These references are resolved by pluggable  "SchemaResolvers".
 
 Since we use maven as a sschema repository, it is pretty easy to implement a resolver using maven aether: [spf4j-maven-schema-resolver](https://github.com/zolyfarkas/spf4j/tree/master/spf4j-maven-schema-resolver)
 
-it is as simple to use as:
+which is as simple to use as:
 
 ```java
 File localRepo = new File(System.getProperty("user.home"), ".m2/repository");
@@ -241,7 +251,7 @@ MavenSchemaResolver resolver = new MavenSchemaResolver(Collections.singletonList
 SchemaResolvers.registerDefault(resolver);
 ```
 
-For where maven aether is not the ideal thing to have in your dependency tree there is also a JAX-RS client based implementation: [spf4j-jaxrs-client](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-client)
+For where maven aether is not practical to have in your dependency tree. There is also a JAX-RS client based implementation: [spf4j-jaxrs-client](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-client)
 
 which is as simple to use as:
 

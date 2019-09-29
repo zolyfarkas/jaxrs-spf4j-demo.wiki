@@ -20,6 +20,8 @@ Here is some of the advantages I see:
 * Addresssing + versioning model.
 * Plugin architecture that allows developing custom plugins. (avrodoc, avro quality checks....)
 
+With certain maven repository inplementations like [JFrog Artifactory](https://jfrog.com/artifactory/), you can easilly access individual files (schemas) from within packages without the need to download the entire package.
+
 ## Schema development with maven
 
 ### The format

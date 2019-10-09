@@ -16,6 +16,8 @@ After invoking this Endpoint, you can go and retrieve the profile data from the 
 
   ![images](images/Spf4jLoadProfiles.png "Load profile data from logs")
 
+And see where the time is being spent.
+
   ![images](images/Spf4jGraphProfiles.png "Visualize profile data from logs")
 
 As you can see you will be able to see the pesky sleep call that makes this  request slow.
@@ -35,6 +37,9 @@ To enable ExecutionContext corelated profiling all you need to do is:
     Sampler sampler = new Sampler(Integer.getInteger("app.profiler.sampleTimeMillis", 10),
             (t) -> new TracingExecutionContexSampler(contextFactory::getCurrentThreadContexts,
                     (ctx) -> {
+                      // groub by for the sample aggregations.
+                      // profiles will be aggregated across the HTTP method of the request.
+                      // There will be a ssdump3 file with samples broken down by http method.
                       String name = ctx.getName();
                       if (name.startsWith("GET")) {
                         return "GET";
@@ -46,5 +51,15 @@ To enable ExecutionContext corelated profiling all you need to do is:
                     }));
     sampler.start();
 ```
+
+Notes:
+
+* The profiling exhibits safe point bias
+
+* Profiling overhead can be controled by configuring the sample time + thread sample limit.
+
+* Each request will incur extra overhead of 2 concurrent map accesses (put + remove).
+
+* No visibility into native stack.
 
 Enjoy! Looking forward for any feedback!

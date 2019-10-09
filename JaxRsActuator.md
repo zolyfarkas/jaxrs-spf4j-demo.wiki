@@ -133,12 +133,3 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
   This is a REST-ful adapter to your standard JMX operations.
   [See](https://demo.spf4j.org/apiBrowser/index.html#/default/getClusterNodes) for the API docs.
 
-
-
-
-
-
-
-
-
-

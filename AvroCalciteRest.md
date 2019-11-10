@@ -59,5 +59,8 @@ Some observations:
 * Compatible schema evolution is something you can enformce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html). For this examples [see](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema).
 * The plan interpreter has some gaps still, but apache calcite has responsive community which is always a good sign.
 
+Things to further explore:
 
-
+* limit, offset, order.
+* more statistics.
+* keys, referential integrity.

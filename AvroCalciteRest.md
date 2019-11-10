@@ -53,7 +53,7 @@ The source code for this example is [at](https://github.com/zolyfarkas/jaxrs-spf
 Some observations:
 
 * Apache calcite adds 5 Mb to your app. Not too bad for a decent query engine.
-* SQL gives you the power to get exactly thte data you need in one request, similar to Facebook's Graph QL.
+* SQL gives you the power to get exactly the data you need in one request, similar to Facebook's Graph QL. As such it might help in higher latency use cases.
 * With Avro binary encoding you can get superior wire efficiency compared json based solutions.
 * Predicate and projection pushdown is supported and can improve your wire efficiency and performance.
 * Compatible schema evolution is something you can enformce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html). For this examples [see](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema).

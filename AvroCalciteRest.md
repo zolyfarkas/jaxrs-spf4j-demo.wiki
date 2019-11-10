@@ -1,4 +1,4 @@
-# Apache Avro + Apache Calcite + JAX-RS => REST SQL Federation a potential alternative to Graph QL
+# Apache Avro + Apache Calcite + JAX-RS a method for REST SQL Federation
 
 When developing data services (rest, etc) often you feel like you start implementing a SQL engine. (once you need decent filtering, projections, joins...) When you reach that point it is probably the time you start using one.
 
@@ -46,13 +46,18 @@ You will be able to query all [available schemas](https://demo.spf4j.org/avql/qu
 
  as you can see with "More Join" example as on now (nov 9 2019) we are hitting [CALCITE-3488](https://issues.apache.org/jira/browse/CALCITE-3488)
 
+ And since we arer using a query engine you can take a look at the [execution plan](https://demo.spf4j.org/avql/query?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c) of a query.
+
 The source code for this example is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo) and hosted on GKE.
 
 Some observations:
 
 * Apache calcite adds 5 Mb to your app. Not too bad for a decent query engine.
-* SQL gives you the power to get exactlty thte data you need in one request, similar to Facebook's Grraph QL.
+* SQL gives you the power to get exactly thte data you need in one request, similar to Facebook's Graph QL.
 * With Avro binary encoding you can get superior wire efficiency compared json based solutions.
-* Predicate and projection pushdown is supported and can improve your performance and wire efficiency.
+* Predicate and projection pushdown is supported and can improve your wire efficiency and performance.
+* Compatible schema evolution is something you can enformce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html). For this examples [see](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema).
+* The plan interpreter has some gaps still, but apache calcite has responsive community which is always a good sign.
+
 
 

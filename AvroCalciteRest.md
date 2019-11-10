@@ -46,7 +46,7 @@ You will be able to query all [available schemas](https://demo.spf4j.org/avql/qu
 
  as you can see with "More Join" example as on now (nov 9 2019) we are hitting [CALCITE-3488](https://issues.apache.org/jira/browse/CALCITE-3488)
 
- And since we arer using a query engine you can take a look at the [execution plan](https://demo.spf4j.org/avql/query/plan?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c) of a query.
+ And since we are using a query engine you can take a look at the [execution plan](https://demo.spf4j.org/avql/query/plan?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c) of a query.
 
 The source code for this example is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo) and hosted on GKE.
 

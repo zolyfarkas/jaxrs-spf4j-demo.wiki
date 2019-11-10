@@ -5,4 +5,5 @@ This wiki will contain a bunch of articles on the concepts that are being demons
 * [Avro references](AvroReferences)
 * [Avro for the data format](LeveragingAvro)
 * [JAX-RS actuator](JaxRsActuator)
+* [Avro REST Sql](AvroCalciteRest)
 * [Continuous Profiling](ContinuousProfiling)

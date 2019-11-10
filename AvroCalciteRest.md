@@ -1,0 +1,58 @@
+# Apache Avro + Apache Calcite + JAX-RS => REST SQL Federation a potential alternative to Graph QL
+
+When developing data services (rest, etc) often you feel like you start implementing a SQL engine. (once you need decent filtering, projections, joins...) When you reach that point it is probably the time you start using one.
+
+Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema/blob/master/src/main/avro/aql.avdl) model:
+
+```advl
+
+    record Character {
+      string characterId;
+      string name = "";
+      string homeWorldPlanet;
+      string speciesName;
+    }
+
+    record Friendship {
+      string characterId1;
+      string characterId2;
+    }
+
+    record Planet {
+      string name;
+      string planetClass;
+      long age;
+    }
+
+    record Species {
+      string name;
+      int averageLifeSpanYears;
+      string originPlanet;
+    }
+
+```
+
+ And implement REST endpoints for them ([characters](https://demo.spf4j.org/avql/characters), [friendships](https://demo.spf4j.org/avql/friendships), [planets](https://demo.spf4j.org/avql/planets), [species](https://demo.spf4j.org/avql/species)).
+
+To maker anything like the above queryable all we need to do is add the [query resource](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/jaxrs/aql) and integarte anything you want to query by implementing the [AvroDataSetContract](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/aql/AvroDataSetContract.java).
+
+You will be able to query all [available schemas](https://demo.spf4j.org/avql/query/schemas) like:
+
+* Entire resource: [select * from characters](https://demo.spf4j.org/avql/query?query=select%20*%20from%20characters)
+* Projection: [select name from characters](https://demo.spf4j.org/avql/query?query=select%20name%20from%20characters)
+* Filtering: [select name from characters where speciesName='vulcan'](https://demo.spf4j.org/avql/query?query=select%20name%20from%20characters%20where%20speciesName=%27vulcan%27)
+* Join: [select c.name  from characters c, species s where c.speciesName = s.name and s.originPlanet = 'earth'](https://demo.spf4j.org/avql/query?query=select%20c.name%20%20from%20characters%20c,%20species%20s%20where%20c.speciesName%20=%20s.name%20and%20s.originPlanet%20=%20%27earth%27)
+* More Join: [select name, ARRAY(select c2.name from friendships f, characters c2 where f.characterId1 = c.characterId and f.characterId2 = c2.characterId) as friends from characters c](https://demo.spf4j.org/avql/query?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c)
+
+ as you can see with "More Join" example as on now (nov 9 2019) we are hitting [CALCITE-3488](https://issues.apache.org/jira/browse/CALCITE-3488)
+
+The source code for this example is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo) and hosted on GKE.
+
+Some observations:
+
+* Apache calcite adds 5 Mb to your app. Not too bad for a decent query engine.
+* SQL gives you the power to get exactlty thte data you need in one request, similar to Facebook's Grraph QL.
+* With Avro binary encoding you can get superior wire efficiency compared json based solutions.
+* Predicate and projection pushdown is supported and can improve your performance and wire efficiency.
+
+

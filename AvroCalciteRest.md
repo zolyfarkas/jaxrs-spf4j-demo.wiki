@@ -2,6 +2,8 @@
 
 When developing data services (rest, etc) often you feel like you start implementing a SQL engine. (once you need decent filtering, projections, joins...) When you reach that point it is probably the time you start using one.
 
+It seems like [in data processing it seems, all roads eventually lead back to SQL](https://blog.acolyer.org/2019/07/03/one-sql-to-rule-them-all/)
+
 Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema/blob/master/src/main/avro/aql.avdl) model:
 
 ```advl

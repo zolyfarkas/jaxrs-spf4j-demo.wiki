@@ -36,7 +36,7 @@ Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-sch
 
  And implement REST endpoints for them ([characters](https://demo.spf4j.org/avql/characters), [friendships](https://demo.spf4j.org/avql/friendships), [planets](https://demo.spf4j.org/avql/planets), [species](https://demo.spf4j.org/avql/species)).
 
-To maker anything like the above queryable all we need to do is add the [query resource](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/jaxrs/aql) and integarte anything you want to query by implementing the [AvroDataSetContract](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/aql/AvroDataSetContract.java).
+To maker anything like the above queryable all we need to do is add the [query resource](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/jaxrs/aql) and integrate anything you want to query by implementing the [AvroDataSetContract](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/aql/AvroDataSetContract.java).
 
 You will be able to query all [available schemas](https://demo.spf4j.org/avql/query/schemas) like:
 
@@ -59,7 +59,7 @@ Some observations:
 * SQL gives you the power to get exactly the data you need in one request, similar to Facebook's Graph QL. As such it might help in higher latency use cases.
 * With Avro binary encoding you can get superior wire efficiency compared json based solutions.
 * Predicate and projection pushdown is supported and can improve your wire efficiency and performance.
-* Compatible schema evolution is something you can enformce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html). For this examples [see](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema). Deprecations are comunicated to the client via HTTP Warning headers. ([see](https://demo.spf4j.org/avql/query?query=select%20name,description%20from%20planets%20c) response headers)
+* Compatible schema evolution is something you can enforce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html) and bulding and publishing as demostrated [here](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema). Deprecations are comunicated to the client via HTTP Warning headers. ([see](https://demo.spf4j.org/avql/query?query=select%20name,description%20from%20planets%20c) response headers)
 * The plan interpreter has some gaps still, and the gaps are not trivial, so expect things to break. ([see](https://issues.apache.org/jira/browse/CALCITE-3494)). On the positive side, the apache calcite community seems to be responsive which is always a good sign.
 
 Things to further explore:

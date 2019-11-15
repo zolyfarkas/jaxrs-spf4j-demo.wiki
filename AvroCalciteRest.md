@@ -49,7 +49,7 @@ You will be able to query all [available schemas](https://demo.spf4j.org/avql/qu
 
  as you can see with "More Join" example as on now (nov 9 2019) we are hitting [CALCITE-3488](https://issues.apache.org/jira/browse/CALCITE-3488)
 
- And since we are using a query engine you can take a look at the [execution plan](https://demo.spf4j.org/avql/query/plan?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c) of a query.
+ And since we are using a query engine you can take a look at the [execution plan](https://demo.spf4j.org/avql/query/plan?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c) of a query, or find out the [schema of the resultsed](https://demo.spf4j.org/avql/query/schema?query=select%20name,%20ARRAY(select%20c2.name%20from%20friendships%20f,%20characters%20c2%20where%20f.characterId1%20=%20c.characterId%20and%20f.characterId2%20=%20c2.characterId)%20as%20friends%20from%20characters%20c).
 
 The source code for this example is [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo) and hosted on GKE.
 
@@ -60,7 +60,7 @@ Some observations:
 * With Avro binary encoding you can get superior wire efficiency compared json based solutions.
 * Predicate and projection pushdown is supported and can improve your wire efficiency and performance.
 * Compatible schema evolution is something you can enforce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html) and bulding and publishing as demostrated [here](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema). Deprecations are comunicated to the client via HTTP Warning headers. ([see](https://demo.spf4j.org/avql/query?query=select%20name,description%20from%20planets%20c) response headers)
-* The plan interpreter has some gaps still, and the gaps are not trivial, so expect things to break. ([see](https://issues.apache.org/jira/browse/CALCITE-3494)). On the positive side, the apache calcite community seems to be responsive which is always a good sign.
+* The calcite plan interpreter has some gaps still, and the gaps are not trivial, so expect to encounter issues. ([see](https://issues.apache.org/jira/browse/CALCITE-3494), LAG, LEAD not supported yet). On the positive side, the apache calcite community seems to be responsive which is always a good sign, and you can fix whatever you need to for use case. Also there might out there plan interpreters that are more complete...
 
 Things to further explore:
 

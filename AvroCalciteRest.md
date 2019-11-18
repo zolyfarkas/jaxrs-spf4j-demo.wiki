@@ -24,6 +24,8 @@ Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-sch
       string name;
       string planetClass;
       long age;
+      /** deprecated field example */
+      string @deprecated("use something else instead") description;
     }
 
     record Species {
@@ -65,5 +67,5 @@ Some observations:
 Things to further explore:
 
 * limit, offset, order.
-* more statistics, opttimizations as things get more complex.
+* more statistics, optimizations as things get more complex.
 * keys, referential integrity.

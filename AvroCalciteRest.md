@@ -40,7 +40,7 @@ Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-sch
 
 To maker anything like the above queryable all we need to do is add the [query resource](https://github.com/zolyfarkas/spf4j-jaxrs/tree/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/jaxrs/aql) and integrate anything you want to query by implementing the [AvroDataSetContract](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-avro-sql/src/main/java/org/spf4j/aql/AvroDataSetContract.java).
 
-You will be able to query all [available schemas](https://demo.spf4j.org/avql/query/schemas) like:
+You will be able to query all [available schemas](https://demo.spf4j.org/avql/query/schemas)([characters](https://demo.spf4j.org/avql/query/schemas/characters),[friendships](https://demo.spf4j.org/avql/query/schemas/friendships)...) like:
 
 * Entire resource: [select * from characters](https://demo.spf4j.org/avql/query?query=select%20*%20from%20characters)
 * Projection: [select name from characters](https://demo.spf4j.org/avql/query?query=select%20name%20from%20characters)

@@ -70,4 +70,4 @@ Things to further explore:
 * more statistics, optimizations as things get more complex.
 * keys, referential integrity.
 
-Any comments welcommed on: [![Gitter chat](https://badges.gitter.im/zolyfarkas/spf4j.png)](https://gitter.im/spf4j-avro/Lobby)
+Any comments are welcome on: [![Gitter chat](https://badges.gitter.im/zolyfarkas/spf4j.png)](https://gitter.im/spf4j-avro/Lobby)

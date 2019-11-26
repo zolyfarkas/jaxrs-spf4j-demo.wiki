@@ -59,7 +59,7 @@ Some observations:
 
 * Apache calcite adds 5 Mb to your app. Not too bad for a decent query engine.
 * SQL gives you the power to get exactly the data you need in one request, similar to Facebook's Graph QL. As such it might help in higher latency use cases.
-* With Avro binary encoding you can get superior wire efficiency compared json based solutions.
+* With Avro you have the option of [binary encoding](https://demo.spf4j.org/avql/query?query=select%20originPlanet,count(*)%20as%20nrSpecies,sum(averageLifeSpanYears)/count(*)%20as%20avgLifeSpanYears%20from%20species%20group%20by%20originPlanet&_Accept=application/avro) you can get superior wire efficiency compared json based solutions.
 * Predicate and projection pushdown is supported and can improve your wire efficiency and performance.
 * Compatible schema evolution is something you can enforce at compile time with [spf4j maven avro schema plugin](http://www.spf4j.org/spf4j-avro-components/maven-avro-schema-plugin/index.html) and bulding and publishing as demostrated [here](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema). Deprecations are comunicated to the client via HTTP Warning headers. ([see](https://demo.spf4j.org/avql/query?query=select%20name,description%20from%20planets%20c) response headers)
 * The calcite plan interpreter has some gaps still, and the gaps are not trivial, so expect to encounter issues. ([see](https://issues.apache.org/jira/browse/CALCITE-3494), LAG, LEAD not supported yet). On the positive side, the apache calcite community seems to be responsive which is always a good sign, and you can fix whatever you need to for use case. Also there might out there plan interpreters that are more complete...

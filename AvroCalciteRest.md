@@ -67,6 +67,7 @@ Some observations:
 Things to further explore:
 
 * limit, offset, order.
+* mutations: insert, update, delete, merge.
 * more statistics, optimizations as things get more complex.
 * keys, referential integrity.
 

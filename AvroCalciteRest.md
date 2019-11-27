@@ -6,7 +6,7 @@ It seems like [in data processing it seems, all roads eventually lead back to SQ
 
 Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema/blob/master/src/main/avro/aql.avdl) model:
 
-```advl
+```avdl
 
     record Character {
       string characterId;

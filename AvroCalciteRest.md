@@ -30,7 +30,7 @@ Let's start with an [example](https://github.com/zolyfarkas/jaxrs-spf4j-demo-sch
 
     record Species {
       string name;
-      int averageLifeSpanYears;
+      double averageLifeSpanYears;
       string originPlanet;
     }
 

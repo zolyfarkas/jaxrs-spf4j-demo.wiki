@@ -1,4 +1,4 @@
-# Apache Avro + Apache Calcite + JAX-RS a method for REST SQL Federation
+# Apache Avro + Apache Calcite + JAX-RS a method for using SQL as a query language for your REST API
 
 When developing data services (rest, etc) often you feel like you start implementing a SQL engine. (once you need decent filtering, projections, joins...) When you reach that point it is probably the time you start using one.
 

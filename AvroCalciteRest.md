@@ -44,6 +44,7 @@ You will be able to query all [available schemas](https://demo.spf4j.org/avql/qu
 
 * Entire resource: [select * from characters](https://demo.spf4j.org/avql/query?query=select%20*%20from%20characters)
 * Projection: [select name from characters](https://demo.spf4j.org/avql/query?query=select%20name%20from%20characters)
+* Pagination (limit, offset) [select * from characters order by name,characterId limit 2 offset 2](https://demo.spf4j.org/avql/query?query=select%20*%20from%20characters%20order%20by%20name,characterId%20limit%202%20offset%202)
 * Filtering: [select name from characters where speciesName='vulcan'](https://demo.spf4j.org/avql/query?query=select%20name%20from%20characters%20where%20speciesName=%27vulcan%27)
 * Aggregations: [select originPlanet, count(\*) as nrSpecies, sum(averageLifeSpanYears)/count(\*) as avgLifeSpanYears from species group by originPlanet](https://demo.spf4j.org/avql/query?query=select%20originPlanet,count(*)%20as%20nrSpecies,sum(averageLifeSpanYears)/count(*)%20as%20avgLifeSpanYears%20from%20species%20group%20by%20originPlanet)
 * Join: [select c.name  from characters c, species s where c.speciesName = s.name and s.originPlanet = 'earth'](https://demo.spf4j.org/avql/query?query=select%20c.name%20%20from%20characters%20c,%20species%20s%20where%20c.speciesName%20=%20s.name%20and%20s.originPlanet%20=%20%27earth%27)
@@ -66,7 +67,6 @@ Some observations:
 
 Things to further explore:
 
-* limit, offset, order.
 * mutations: insert, update, delete, merge.
 * more statistics, optimizations as things get more complex.
 * keys, referential integrity.

@@ -10,13 +10,19 @@ The addition of stack samples to the execution context came from the desire to a
 
 When a request executes outside of its SLA (let's say 50% of the timeout value) the request execution framework can materialize to a log file the stack samples attributed to this particalur request.
 
-To show an example, I created a simple [demo project](https://github.com/zolyfarkas/jaxrs-spf4j-demo) running in GKE and a simulated [slow request](https://demo.spf4j.org/apiBrowser/index.html#/default/slowHello).
+To show an example, I created a simple [demo project](https://github.com/zolyfarkas/jaxrs-spf4j-demo) running in GKE and a simulated [slow request](https://demo.spf4j.org/helloResource/slowHello?time=7&_request-id=slowExampleId&_request-timeout=10%20S).
 
-After invoking this Endpoint, you can go and retrieve the profile data from the logFiles endpoints like:
+After invoking this Endpoint and have at least a slow request, you can go and retrieve the profile data from the [logs endpoint](https://demo.spf4j.org/logs/cluster?_Accept=application/json&filter=log.trId%3D%3D%22slowExampleId%22%20and%20log.stackSamples.length%20!=%200).
+
+And see where the time is being spent via:
+
+## Actuator endpoint
+
+  [see](https://demo.spf4j.org/profiles/cluster/visualize/XRn763jS6.1ror.u8902.1)
+
+## spf4j-ui
 
   ![images](images/Spf4jLoadProfiles.png "Load profile data from logs")
-
-And see where the time is being spent.
 
   ![images](images/Spf4jGraphProfiles.png "Visualize profile data from logs")
 

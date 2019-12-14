@@ -18,7 +18,7 @@ And see where the time is being spent via:
 
 ## Actuator endpoint
 
-  [see](https://demo.spf4j.org/profiles/cluster/visualize/XRn763jS6.1ror.u8902.1)
+  [see](https://demo.spf4j.org/profiles/cluster/visualize/slowExampleId)
 
 ## spf4j-ui
 

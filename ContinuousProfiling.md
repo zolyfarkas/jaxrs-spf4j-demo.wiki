@@ -14,11 +14,11 @@ To show an example, I created a simple [demo project](https://github.com/zolyfar
 
 After invoking this Endpoint and have at least a slow request, you can go and retrieve the profile data from the [logs endpoint](https://demo.spf4j.org/logs/cluster?_Accept=application/json&filter=log.trId%3D%3D%22slowExampleId%22%20and%20log.stackSamples.length%20!=%200).
 
-And see where the time is being spent via:
+And visualize where the time is being spent via:
 
 ## Actuator endpoint
 
-  [see](https://demo.spf4j.org/profiles/cluster/visualize/slowExampleId)
+  [see](https://demo.spf4j.org/profiles/cluster/visualize/slowExampleId) [flame graph visualization](https://github.com/spiermar/d3-flame-graph)
 
 ## spf4j-ui
 

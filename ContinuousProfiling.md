@@ -43,7 +43,7 @@ To enable ExecutionContext corelated profiling all you need to do is:
     Sampler sampler = new Sampler(Integer.getInteger("app.profiler.sampleTimeMillis", 10),
             (t) -> new TracingExecutionContexSampler(contextFactory::getCurrentThreadContexts,
                     (ctx) -> {
-                      // groub by for the sample aggregations.
+                      // group by for the sample aggregations.
                       // profiles will be aggregated across the HTTP method of the request.
                       // There will be a ssdump3 file with samples broken down by http method.
                       String name = ctx.getName();
@@ -58,6 +58,10 @@ To enable ExecutionContext corelated profiling all you need to do is:
     sampler.start();
 ```
 
+## Profiling fast requests
+
+For a detailed description on how can you do that [see](ContinuousProfiling2)
+
 Notes:
 
 * The profiling exhibits safe point bias
@@ -67,5 +71,7 @@ Notes:
 * Each request will incur extra overhead of 2 concurrent map accesses (put + remove).
 
 * No visibility into native stack.
+
+Join the discussion on: [![Gitter chat](https://badges.gitter.im/zolyfarkas/spf4j.png)](https://gitter.im/spf4j/Lobby)
 
 Enjoy! Looking forward for any feedback!

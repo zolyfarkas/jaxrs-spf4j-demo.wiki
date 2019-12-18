@@ -7,3 +7,4 @@ This wiki will contain a bunch of articles on the concepts that are being demons
 * [JAX-RS actuator](JaxRsActuator)
 * [Avro REST Sql](AvroCalciteRest)
 * [Continuous Profiling](ContinuousProfiling)
+* [Continuous Profiling part 2](ContinuousProfiling2)

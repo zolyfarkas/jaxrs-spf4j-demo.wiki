@@ -18,7 +18,7 @@ And visualize where the time is being spent via:
 
 ## Actuator endpoint
 
-  [see](https://demo.spf4j.org/profiles/cluster/visualize/slowExampleId) flame graph visualization based on [d3-flame-graph](https://github.com/spiermar/d3-flame-graph)
+  [see](https://demo.spf4j.org/profiles/cluster/visualize/traces/slowExampleId) flame graph visualization based on [d3-flame-graph](https://github.com/spiermar/d3-flame-graph)
 
 ## spf4j-ui
 

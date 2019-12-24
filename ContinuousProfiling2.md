@@ -1,8 +1,8 @@
 # Continuous profiling part 2, making fast requests even faster
 
-As seen [at](ContinuousProfiling), using the spf4j profiler, you can materialize the request attributed samples to your log file and visaulize it easily. For fast requests you most likely will not have a statistically meaningful amount of samples. For this case the spf4j profiler will aggregate together all samples, and allows for custom groupings.
+As seen [at](ContinuousProfiling), using the spf4j profiler, you can materialize the request attributed samples of a slow rrequest to your log file and visualize it easily. For fast requests however request attribution will work only at an aggregate level. You can customize the spf4j profiler together aggregate together samples according to your application needs.
 
-When initializing the profiler in your app, in my example we group the samples by the HTTP method:
+Here is an example where we aggregate the samples by the HTTP method:
 
 ```java
     // Enable Continuous profiling aware ExecutionContext

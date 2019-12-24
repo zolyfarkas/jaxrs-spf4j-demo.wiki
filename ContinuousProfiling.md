@@ -72,6 +72,8 @@ Notes:
 
 * No visibility into native stack.
 
+* Time corelated GC activity should be inspected to reason about GC impact.
+
 Join the discussion on: [![Gitter chat](https://badges.gitter.im/zolyfarkas/spf4j.png)](https://gitter.im/spf4j/Lobby)
 
 Enjoy! Looking forward for any feedback!

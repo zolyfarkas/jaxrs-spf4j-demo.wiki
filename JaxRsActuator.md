@@ -7,6 +7,8 @@ A JAX-RS actuator is a collection of REST endpoints that help operating your mic
 * /logs - to serve you application logs.
 * /health - to serve your app health status.
 * /jmx - a REST-ful adapter to your app JMX api.
+* /profiles - to serve and visaulize your application profile data.
+* /metrics - to server your application metrics.
 
 What is special about all of the above?
 
@@ -132,3 +134,13 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
   This is a REST-ful adapter to your standard JMX operations.
   [See](https://demo.spf4j.org/apiBrowser/index.html#/default/getClusterNodes) for the API docs.
+
+### Profiling endpoint
+
+  This endpoint allows you to visualize request attributed profile information and aggregated information. [See](ContinuousProfiling) and [see](ContinuousProfiling2) for more more detail. Example:
+
+  ![images](images/profiles.png "Visualize profiles")
+
+### Metrics endpoint
+
+  This endpoint allows you to get to your [metrics](https://demo.spf4j.org/metrics/cluster), their [detail](https://demo.spf4j.org/metrics/cluster/gc-time/schema) and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/gc-time/data), [avro binary](https://demo.spf4j.org/metrics/cluster/gc-time/data?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/gc-time/data?_Accept=text/csv)

@@ -8,7 +8,7 @@ A JAX-RS actuator is a collection of REST endpoints that help operating your mic
 * /health - to serve your app health status.
 * /jmx - a REST-ful adapter to your app JMX api.
 * /profiles - to serve and visaulize your application profile data.
-* /metrics - to server your application metrics.
+* /metrics - to serve your spf4j application metrics.
 
 What is special about all of the above?
 

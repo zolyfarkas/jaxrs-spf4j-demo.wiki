@@ -30,6 +30,10 @@ When deploying your app with the [profiler actuator](https://github.com/zolyfark
 
 You can [see](https://demo.spf4j.org/profiles/cluster/groups) what profiling aggregation groups you have, you can see the profile [raw data](https://demo.spf4j.org/profiles/cluster/groups/GET), and ultimately [visualize](https://demo.spf4j.org/profiles/cluster/visualize/groups/GET) the data.
 
+The example links above are served by a live demo running on GKE.
+
+![images](images/profiles.png "Visualize profiles")
+
 Join the discussion on [![Gitter chat](https://badges.gitter.im/zolyfarkas/spf4j.png)](https://gitter.im/spf4j/Lobby)
 
 Enjoy.

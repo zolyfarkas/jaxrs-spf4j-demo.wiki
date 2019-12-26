@@ -20,6 +20,8 @@ And visualize where the time is being spent via:
 
   [see](https://demo.spf4j.org/profiles/cluster/visualize/traces/slowExampleId) flame graph visualization based on [d3-flame-graph](https://github.com/spiermar/d3-flame-graph)
 
+  ![images](images/reqProfile.png "Slow request profile")
+
 ## spf4j-ui
 
   ![images](images/Spf4jLoadProfiles.png "Load profile data from logs")

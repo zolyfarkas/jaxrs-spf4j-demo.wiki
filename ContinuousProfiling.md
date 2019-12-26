@@ -18,7 +18,7 @@ And visualize where the time is being spent via:
 
 ## Actuator endpoint
 
-  [see](https://demo.spf4j.org/profiles/cluster/visualize/traces/slowExampleId) flame graph visualization based on [d3-flame-graph](https://github.com/spiermar/d3-flame-graph)
+  [see](https://demo.spf4j.org/profiles/cluster/visualize/traces/slowExampleId) live flame graph visualization based on [d3-flame-graph](https://github.com/spiermar/d3-flame-graph) (do not forget to simulate the [slow request](https://demo.spf4j.org/helloResource/slowHello?time=7&_request-id=slowExampleId&_request-timeout=10%20S) first)
 
   ![images](images/reqProfile.png "Slow request profile")
 

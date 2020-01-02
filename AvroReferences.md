@@ -220,8 +220,7 @@ This size reduction make it possible to use schemas in HTTP headers to describe 
 
 ```text
 Content-Length: 220
-Content-Schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
-Content-Type: application/avro
+Content-Type: application/avro;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
 this also makes it more efficient to implement a "any" logical type like:
@@ -238,7 +237,7 @@ record {
 
 In the [avro fork](https://github.com/zolyfarkas/avro) there is a implementation for schema references. These references are resolved by pluggable  "SchemaResolvers".
 
-Since we use maven as a sschema repository, it is pretty easy to implement a resolver using maven aether: [spf4j-maven-schema-resolver](https://github.com/zolyfarkas/spf4j/tree/master/spf4j-maven-schema-resolver)
+Since we use maven as a schema repository, it is pretty easy to implement a resolver using maven aether: [spf4j-maven-schema-resolver](https://github.com/zolyfarkas/spf4j/tree/master/spf4j-maven-schema-resolver)
 
 which is as simple to use as:
 

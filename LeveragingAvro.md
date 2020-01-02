@@ -30,24 +30,21 @@ As you can observe the writer schema info is provided by the content-schema HTTP
 
 ```text
 Content-Length: 505
-content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
-Content-Type: application/avro-x+json;charset=UTF-8
+Content-Type: application/json;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
 removing [?_Accept=application/json](https://demo.spf4j.org/example/records) will yield the more efficient binary response:
 
 ```text
 Content-Length: 220
-content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
-Content-Type: application/avro
+Content-Type: application/avro;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
 If we would desire the data in CSV format, since this endpoint is compliant we can use: [?_Accept=text/csv](https://demo.spf4j.org/example/records?_Accept=text/csv)
 
 ```text
 Content-Length: 376
-content-schema: {"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
-Content-Type: text/csv;fmt=avro;charset=UTF-8
+Content-Type: text/csv;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
 All the above is magically served by a endpoint definition like:

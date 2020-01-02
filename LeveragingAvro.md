@@ -103,9 +103,10 @@ Browse cluster log files:
 
 Show all Log files from a particular node:
 
-
 ![images](images/log-files-cluster-node.png "log files cluster node")
 
 Download a log file:
 
 ![images](images/log-files-cluster-node-download.png "download log file")
+
+For more capabilities like Profiling, Metrics see the [actuator](JaxRsActuator) and [profiling](ContinuousProfiling) writeups.

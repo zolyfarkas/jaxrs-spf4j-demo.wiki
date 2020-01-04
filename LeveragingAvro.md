@@ -47,7 +47,7 @@ Content-Length: 376
 Content-Type: text/csv;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
-Additionally HTTP content type negotiation is spported by the server and a client can ask for a specific record version using the accept header:
+Additionally HTTP content type negotiation is supported by the server and a client can ask for a specific record version using the accept header:
 
 ```text
 Accept: application/json;avsc={"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.4:b"}

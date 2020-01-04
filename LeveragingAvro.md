@@ -47,6 +47,16 @@ Content-Length: 376
 Content-Type: text/csv;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
+Additionally HTTP content type negotiation is spported by the server and a client can ask for a specific record version using the accept header:
+
+```text
+Accept: application/json;avsc={"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.4:b"}
+```text
+
+[try out](https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22$ref\%22:\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\%22}%22)
+
+This way a client can as for a previous version of the record, or a projection of the data. The service implementor needs to be careful with removing fields in future. Removing fields whould be done using the deprecation workflow (@deprecated avro property). The service will notify the client via a HTTP Warning header when it is accessing a deprecated property/object.
+
 All the above is magically served by a endpoint definition like:
 
 ```java

@@ -51,7 +51,7 @@ Additionally HTTP content type negotiation is spported by the server and a clien
 
 ```text
 Accept: application/json;avsc={"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.4:b"}
-```text
+```
 
 [try out](https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22$ref\%22:\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\%22}%22)
 

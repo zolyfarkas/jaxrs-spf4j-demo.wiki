@@ -15,7 +15,7 @@ Maven is one piece of technology out there that basically does this for java art
 Here is some of the advantages I see:
 
 * No new piece of infra needed. (you most likely already have a maven instance)
-* Proven scalability.
+* Proven scalability. You will be able to share your data models with the entire world levelraging existing CDN infra (bintray, etc...)
 * Dependency management that allows schema re-use.
 * Addresssing + versioning model.
 * Plugin architecture that allows developing custom plugins. (avrodoc, avro quality checks....)

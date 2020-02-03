@@ -71,7 +71,7 @@ Having your Open api descriptor and ui can also be out of the box:
 
 This functionality is implemented by the [spf4j avro feature](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-client/src/main/java/org/spf4j/jaxrs/common/providers/avro/AvroFeature.java) and leverages [Avro references](AvroReferences.md)
 
-## Why avro for logs?
+## Why avro for logs
 
 * structure. No need to write custom parsers. [See](https://zolyfarkas.github.io/core-schema/avrodoc.html#/schema/org%2Fspf4j%2Fbase%2Favro%2FLogRecord.avsc/org.spf4j.base.avro.LogRecord) for the record structure.
 * efficiency. smaller in size due to binary format, and built in compression.

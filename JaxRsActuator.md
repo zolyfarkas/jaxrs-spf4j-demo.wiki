@@ -143,4 +143,4 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
 ### Metrics endpoint
 
-  This endpoint allows you to get to your [metrics](https://demo.spf4j.org/metrics/cluster), their [detail](https://demo.spf4j.org/metrics/cluster/gc-time/schema) and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/gc-time/data), [avro binary](https://demo.spf4j.org/metrics/cluster/gc-time/data?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/gc-time/data?_Accept=text/csv) or [prometheus](https://demo.spf4j.org/metrics/local?_Accept=text/plain&from=-PT1H)
+  This endpoint allows you to get to your [metrics](https://demo.spf4j.org/metrics/cluster), their [detail](https://demo.spf4j.org/metrics/cluster/gc_time/schema) and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/gc_time/data), [avro binary](https://demo.spf4j.org/metrics/cluster/gc_time/data?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/gc_time/data?_Accept=text/csv) or [prometheus](https://demo.spf4j.org/metrics/local?_Accept=text/plain&from=-PT1H)

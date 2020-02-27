@@ -18,9 +18,22 @@ In this demo project we use avro for:
 4. Multiple language support.
 5. Open source.
 
-## Demo of a REST endpoint
+## Evolvable REST endpoints with avro
 
-Start up the demo app as  described [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
+Let's implement a JAX-RS endpoint like:
+
+```java
+  @GET
+  @Produces(value = {"application/avro", "application/avro-x+json",  "application/json", "text/csv"})
+  List<DemoRecordInfo> getRecords();
+
+  @GET
+  @Produces(value = {"application/avro", "application/avro-x+json",
+    "application/json", "application/avro+json"})
+  @Path("{id}")
+  DemoRecordInfo getRecord(@PathParam("id") String id);
+
+```
 
 Let's try to get some data [from](https://demo.spf4j.org/example/records?_Accept=application/json):
 
@@ -47,7 +60,7 @@ Content-Length: 376
 Content-Type: text/csv;avsc={"type":"array","items":{"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"}}
 ```
 
-Additionally HTTP content type negotiation is supported by the server and a client can ask for a specific record version using the accept header:
+Additionally HTTP content type negotiation is supported by the server and a client can ask for a specific record version using the accept header, like ask for a previous version:
 
 ```text
 Accept: application/json;avsc={"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.4:b"}
@@ -57,19 +70,25 @@ Accept: application/json;avsc={"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.
 
 This way a client can as for a previous version of the record, or a projection of the data. The service implementor needs to be careful with removing fields in future. Removing fields whould be done using the deprecation workflow (@deprecated avro property). The service will notify the client via a HTTP Warning header when it is accessing a deprecated property/object.
 
-All the above is magically served by a endpoint definition like:
+Not only a previously released version is suppoerted, also a arbitrary compatible projection request is supported with:
 
-```java
-  @GET
-  @Produces(value = {"application/avro", "application/avro-x+json", "application/octet-stream", "application/json", "text/csv"})
-  List<DemoRecordInfo> getRecords();
+```text
+Accept: application/json;avsc="{\"type\":\"record\",\"fields\":[{\"name\":\"demoRecord\",\"type\":{\"type\":\"record\",\"fields\":[{\"name\":\"name\",\"type\":\"string\",\"default\":\"\"}]}}]}"
 ```
+
+[try out](https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22demoRecord\%22,\%22type\%22:{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22name\%22,\%22type\%22:\%22string\%22,\%22default\%22:\%22\%22}]}}]}%22)
+
+To learrn more about versioning and the general lifecycle of your data models [see](AvroReferences).
 
 Having your Open api descriptor and ui can also be out of the box:
 
 ![images](images/openapi-ui.png "openapi ui")
 
 This functionality is implemented by the [spf4j avro feature](https://github.com/zolyfarkas/spf4j-jaxrs/blob/master/spf4j-jaxrs-client/src/main/java/org/spf4j/jaxrs/common/providers/avro/AvroFeature.java) and leverages [Avro references](AvroReferences.md)
+
+Full source code of above demo [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
+
+Notes: data model validation currenlty applies only to your DTO objects fro your schema project. A JAX_RS spec validator could be implemented to validate your complete REST interface compatibility.
 
 ## Why avro for logs
 

@@ -1,5 +1,18 @@
 # Another Actuator for JAX-RS
 
+* [Overview](#overview)
+* [Getting started](#getting-started)
+* [The features](#the-features)
+  * [<a href="https://demo.spf4j.org/info/cluster" rel="nofollow">The Info endpoint</a>](#the-info-endpoint)
+  * [<a href="https://demo.spf4j.org/apiBrowser" rel="nofollow">The apiBrowser</a>](#the-apibrowser)
+  * [<a href="https://demo.spf4j.org/logs/cluster" rel="nofollow">The logs endpoint</a>](#the-logs-endpoint)
+  * [The health endpoint](#the-health-endpoint)
+  * [The JMX interface](#the-jmx-interface)
+  * [Profiling endpoint](#profiling-endpoint)
+  * [Metrics endpoint](#metrics-endpoint)
+
+## Overview
+
 A JAX-RS actuator is a collection of REST endpoints that help operating your microservice. When using JAX-RS one of the ways to leverage eclipse microprofile distributions (like openliberty.io), and have health, metrics, etc readily available in your application. However if you prefer to be in control (or don't think 100+Mb is justified for this), it is trivial to build your own using JAX-RS, and this article will provide you an example on how you can do that with the folowing endpoints:
 
 * /info - to serve basic informations about your application.
@@ -32,11 +45,15 @@ Add the following dependencies to your application:
     </dependency>  
 ```
 
-add org.spf4j.actuator;org.spf4j.actuator.cluster to:
+Initialize your JerrseyService:
 
-jersey.config.server.provider.packages = ...,org.spf4j.actuator;org.spf4j.actuator.cluster,...
-
-and amke sure the necessary inputs and configs are available for contructing the actuators. (Cluste, Spf4jClient, ...)
+```java
+    ...
+    JerseyService svc = new JerseyServiceBuilder(jvm)
+            .withFeature(ClusterActuatorFeature.class)
+            .withFeature(ApiBrowserFeature.class)
+    ...
+```
 
 A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo).
 
@@ -44,7 +61,7 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
 ### [The Info endpoint](https://demo.spf4j.org/info/cluster)
 
-  This endpoitn provides basic application information like:
+  This [endpoint](https://demo.spf4j.org/info/cluster) provides basic application information like:
 
 ```json
 {
@@ -123,7 +140,7 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 * cluster check: runs the heath checks for all your cluster memebers.
 * deadlock check: runs a thread deadlock check on your jvm.
 
-  You can also register you application specific heath checks by simply creating a heath check registration like:
+  You can also register your application specific heath checks by simply creating a heath check registration like:
 
   ```java
       bind(HealthCheck.Registration.from("custom", new MyCustomCheck()))
@@ -132,15 +149,15 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
 ### The JMX interface
 
-  This is a REST-ful adapter to your standard JMX operations.
+  This is a REST-ful adapter to your application JMX exported operations and variables.
   [See](https://demo.spf4j.org/apiBrowser/index.html#/default/getClusterNodes) for the API docs.
 
 ### Profiling endpoint
 
-  This endpoint allows you to visualize request attributed profile information and aggregated information. [See](ContinuousProfiling) and [see](ContinuousProfiling2) for more more detail. Example:
+  This endpoint allows you to visualize request attributed profile information and aggregated profile information. [See](ContinuousProfiling) and [see](ContinuousProfiling2) for more more detail. Example:
 
   ![images](images/profiles.png "Visualize profiles")
 
 ### Metrics endpoint
 
-  This endpoint allows you to get to your [metrics](https://demo.spf4j.org/metrics/cluster), and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=application/json), [avro binary](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=text/csv) or [prometheus](https://demo.spf4j.org/metrics?_Accept=text/plain&from=-PT1H)
+  This endpoint allows you to get to your cluster or node [metrics](https://demo.spf4j.org/metrics/cluster), and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=application/json), [avro binary](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=text/csv) or [prometheus](https://demo.spf4j.org/metrics?_Accept=text/plain&from=-PT1H)

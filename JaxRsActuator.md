@@ -3,9 +3,9 @@
 * [Overview](#overview)
 * [Getting started](#getting-started)
 * [The features](#the-features)
-  * [<a href="https://demo.spf4j.org/info/cluster" rel="nofollow">The Info endpoint</a>](#the-info-endpoint)
-  * [<a href="https://demo.spf4j.org/apiBrowser" rel="nofollow">The apiBrowser</a>](#the-apibrowser)
-  * [<a href="https://demo.spf4j.org/logs/cluster" rel="nofollow">The logs endpoint</a>](#the-logs-endpoint)
+  * [The Info endpoint](#the-info-endpoint)
+  * [The apiBrowser](#the-apibrowser)
+  * [The logs endpoint](#the-logs-endpoint)
   * [The health endpoint](#the-health-endpoint)
   * [The JMX interface](#the-jmx-interface)
   * [Profiling endpoint](#profiling-endpoint)
@@ -113,13 +113,15 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
   This endpoint serves you the swagger UI, and allows you to see the documentation of your application endpoints along with your actuator enpoints.
 
-### [The logs endpoint](https://demo.spf4j.org/logs/cluster)
+### [The logs endpoint]
 
   The logs of your app have never been so easy to access. aggregated across the cluster, filterable, all without a log aggregator. Reducing the data movement in your system will make your system more scalable and more performant. This approach used together with a log aggregator can give you more flexibility on how you can setup your operations.
 
   ![images](images/LoggingArchitecture.svg "Logging architecture")
+  
+  You can also easilly [tail](https://demo.spf4j.org/logs/cluster) your cluster logs, or you can retrieve filter for your non-operational logs [/logs/cluster](https://demo.spf4j.org/logs/cluster?filter=!(log.logger%20like%20%22.*:9090/.*%22))
 
-  Here is how you can retrieve your non-operational logs [/logs/cluster](https://demo.spf4j.org/logs/cluster?filter=!(log.logger%20like%20".*actuator.*"))
+  Here is how you can get your [top slowest requests](https://demo.spf4j.org/logs/cluster?_Accept=application/json&sort=log.attrs.execUs&order=DESC).
 
   You can also get all you [profiled request data](https://demo.spf4j.org/logs/cluster?_Accept=application/json&filter=log.stackSamples.length!=0).
 

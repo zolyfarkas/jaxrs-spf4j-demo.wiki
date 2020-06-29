@@ -2,13 +2,13 @@
 
 [Continuous profiling](https://ai.google/research/pubs/pub36575) and [distributed tracing](https://ai.google/research/pubs/pub36356) are common techniques being used in modern systems to identify performance issues.
 
-The original purpose for the [spf4j](http://www.spf4j.org) library was stack sampling based continuous profiling with flame graph visualization. This component was continuously improved over the years and was used to find out performance issues within numerous systems. Additionally the spf4j library grew to include various other components that I needed in to make systems better: [test log backend](http://www.spf4j.org/spf4j-slf4j-test/index.html), [thread pool](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/concurrent/LifoThreadPoolExecutorSQP.java), [jdbc semaphore](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/concurrent/jdbc/JdbcSemaphore.java), [jmx](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/jmx/JmxExport.java), [csv](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/io/csv/CharSeparatedValues.java), etc...
+The original purpose for the [spf4j](http://www.spf4j.org) library was continuous profiling with flame graph visualization. Additionally the spf4j library grew to include [low overhead metrics api](http://www.spf4j.org/metrics.html) and various other components needed to make systems more realiable and more performant: [test log backend](http://www.spf4j.org/spf4j-slf4j-test/index.html), [thread pool](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/concurrent/LifoThreadPoolExecutorSQP.java), [jdbc semaphore](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/concurrent/jdbc/JdbcSemaphore.java), [jmx](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/jmx/JmxExport.java), [csv](https://github.com/zolyfarkas/spf4j/blob/master/spf4j-core/src/main/java/org/spf4j/io/csv/CharSeparatedValues.java), etc...
 
-One of the abstractions added to the library is the ExecutionContext. The first requirement that the ExecutionContext resolved was timeout propagation. Next the execution context evolved into a bag of various execution related abstractions like logs, tracing information and finally stack samples.
+One of the abstractions added to the library is the ExecutionContext. The first requirement that the ExecutionContext resolved, was timeout propagation. Next the execution context evolved into a bag of various execution related "things", like logs, tracing information, stack samples....
 
-The addition of stack samples to the execution context came from the desire to answer the question "why did this request take 20s to execute?" and not have to dig through a system level aggragation, or a imprecise and randomly available trace.
+The addition of stack samples to the execution context came from the desire to answer the question "why did this outlier take 10s to execute?".
 
-When a request executes outside of its SLA (let's say 50% of the timeout value) the request execution framework can materialize to a log file the stack samples attributed to this particalur request.
+When a request executes outside of its SLA (let's say 50% of the timeout value) the request execution framework can materialize to a log file the stack samples attributed to this particular request.
 
 To show an example, I created a simple [demo project](https://github.com/zolyfarkas/jaxrs-spf4j-demo) running in GKE and a simulated [slow request](https://demo.spf4j.org/helloResource/slowHello?time=7&_request-id=slowExampleId&_request-timeout=10%20S)(follow the link to simulate it and have some data to look at bellow).
 
@@ -28,7 +28,7 @@ And visualize where the time is being spent via:
 
   ![images](images/Spf4jGraphProfiles.png "Visualize profile data from logs")
 
-As you can see you will be able to see the pesky sleep call that I used to make this request slow.
+As you can see, it is easy to see the sleep call that I used to simulate this slow request.
 
 This is how the profiling works:
 

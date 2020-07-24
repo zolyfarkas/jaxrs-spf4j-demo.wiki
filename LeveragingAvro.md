@@ -66,7 +66,7 @@ Additionally HTTP content type negotiation is supported by the server and a clie
 Accept: application/json;avsc={"$ref":"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.4:b"}
 ```
 
-[try out](https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22$ref\%22:\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\%22}%22)
+[try out][1]
 
 This way a client can as for a previous version of the record, or a projection of the data. The service implementor needs to be careful with removing fields in future. Removing fields whould be done using the deprecation workflow (@deprecated avro property). The service will notify the client via a HTTP Warning header when it is accessing a deprecated property/object.
 
@@ -76,7 +76,7 @@ Not only a previously released version is suppoerted, also a arbitrary compatibl
 Accept: application/json;avsc="{\"type\":\"record\",\"fields\":[{\"name\":\"demoRecord\",\"type\":{\"type\":\"record\",\"fields\":[{\"name\":\"name\",\"type\":\"string\",\"default\":\"\"}]}}]}"
 ```
 
-[try out](https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22demoRecord\%22,\%22type\%22:{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22name\%22,\%22type\%22:\%22string\%22,\%22default\%22:\%22\%22}]}}]}%22)
+[try out][2]
 
 To learrn more about versioning and the general lifecycle of your data models [see](AvroReferences).
 
@@ -139,3 +139,6 @@ Download a log file:
 ![images](images/log-files-cluster-node-download.png "download log file")
 
 For more capabilities like Profiling, Metrics see the [actuator](JaxRsActuator) and [profiling](ContinuousProfiling) writeups.
+
+[1]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22$ref\%22:\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\%22}%22
+[2]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22demoRecord\%22,\%22type\%22:{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22name\%22,\%22type\%22:\%22string\%22,\%22default\%22:\%22\%22}]}}]}%22

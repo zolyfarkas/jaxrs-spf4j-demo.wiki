@@ -140,5 +140,5 @@ Download a log file:
 
 For more capabilities like Profiling, Metrics see the [actuator](JaxRsActuator) and [profiling](ContinuousProfiling) writeups.
 
-[1]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22$ref\%22:\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\%22}%22
-[2]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22demoRecord\%22,\%22type\%22:{\%22type\%22:\%22record\%22,\%22fields\%22:[{\%22name\%22:\%22name\%22,\%22type\%22:\%22string\%22,\%22default\%22:\%22\%22}]}}]}%22
+[1]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\\%22$ref\\%22:\\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\\%22}%22
+[2]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\\%22type\\%22:\\%22record\\%22,\\%22fields\\%22:[{\\%22name\\%22:\\%22demoRecord\\%22,\\%22type\\%22:{\\%22type\\%22:\\%22record\\%22,\\%22fields\\%22:[{\\%22name\\%22:\\%22name\\%22,\\%22type\\%22:\\%22string\\%22,\\%22default\\%22:\\%22\\%22}]}}]}%22

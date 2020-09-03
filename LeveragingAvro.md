@@ -6,6 +6,7 @@ In this demo project we use avro for:
 
 * wire format.
 * log format.
+* configuration format.
 
 ## Why avro for wire format
 
@@ -13,7 +14,7 @@ In this demo project we use avro for:
    * binary for efficiency.
    * json for ineroperability and debugging.
    * csv for interoperability and debugging.
-2. Extensible. You can add you own metadata to the schema. (@beta, @displayName, ...)
+2. Extensible. You can add you own metadata to the schema. (@deprecated, @beta, @displayName, ...)
 3. Avro schemas have a Json representation.
 4. Multiple language support.
 5. Open source.
@@ -142,3 +143,68 @@ For more capabilities like Profiling, Metrics see the [actuator](JaxRsActuator) 
 
 [1]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\\%22$ref\\%22:\\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\\%22}%22
 [2]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\\%22type\\%22:\\%22record\\%22,\\%22fields\\%22:[{\\%22name\\%22:\\%22demoRecord\\%22,\\%22type\\%22:{\\%22type\\%22:\\%22record\\%22,\\%22fields\\%22:[{\\%22name\\%22:\\%22name\\%22,\\%22type\\%22:\\%22string\\%22,\\%22default\\%22:\\%22\\%22}]}}]}%22
+
+## Avro for your application configuration
+
+Application configuration data is often in the form of collections of name-value pairs (.properties, etc). There are better options like YAML or JSON with a schema definition. Avro fits in really well allowing you to have your configuration model evolve compatibly, with the additional benefit of a efficient binary encoding where needed.
+
+Here Is how simple it can be:
+
+1. Define you model in a [schema project](https://github.com/zolyfarkas/jaxrs-spf4j-demo-schema/blob/master/src/main/avro/config.avdl):
+
+```avdl
+   /** Example config record. */
+    @beta
+    record DemoConfig {
+      /** Demo String Value */
+      string strVal = "";
+      /** Demo int value */
+      int intVal = -1;
+      /** Demo boolean value */
+      boolean boolVal = true;
+      /** Demo list value */
+      array<string> strList = [];
+    }
+```
+
+2. Define your config map with [your config](https://github.com/zolyfarkas/jaxrs-spf4j-demo/blob/master/src/main/kube/kube-config-map.yaml):
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-service-config
+  namespace: default
+data:
+  # Simple flag.
+  hello.feature: "false"
+  # Complex Config.
+  demo.config: '#Content-Type:application/json;avsc="\{\"$ref\":\"org.spf4j.demo:jaxrs-spf4j-demo-schema:0.9:c\"\}"
+  
+    {
+      "strVal" : "Banzaaaai"
+    }'
+```
+
+3. Inject your configuration in [your code](https://github.com/zolyfarkas/jaxrs-spf4j-demo/blob/master/src/main/java/org/spf4j/demo/resources/HelloConfigResource.java):
+
+```java
+...
+  private final Supplier<Boolean> helloFlag;
+
+  private final Supplier<DemoConfig> demoConfig;
+
+  @Inject
+  public HelloConfigResource(@ConfigProperty(name = "hello.feature") final Supplier<Boolean> helloFlag,
+          @ConfigProperty(name = "demo.config") final Supplier<DemoConfig> demoConfig) {
+    this.helloFlag = helloFlag;
+    this.demoConfig = demoConfig;
+  }
+...
+```
+
+This is pretty simple and you can see this implemented [at](https://github.com/zolyfarkas/jaxrs-spf4j-demo) and running live [at](https://demo.spf4j.org/hello).
+
+More that can be done:
+
+* Add extra [cuelang](https://cuelang.org) validations via avro annotations.

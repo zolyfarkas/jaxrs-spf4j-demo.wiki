@@ -1,13 +1,13 @@
 # Leveraging avro as a data format
 
 <!-- vscode-markdown-toc -->
-* 1. [Why avro for wire format](#Whyavroforwireformat)
-* 2. [Evolvable REST endpoints with avro](#EvolvableRESTendpointswithavro)
-* 3. [Why avro for logs](#Whyavroforlogs)
-* 4. [Avro for your application configuration](#Avroforyourapplicationconfiguration)
+* [Why avro for wire format](#Whyavroforwireformat)
+* [Evolvable REST endpoints with avro](#EvolvableRESTendpointswithavro)
+* [Why avro for logs](#Whyavroforlogs)
+* [Avro for your application configuration](#Avroforyourapplicationconfiguration)
 
 <!-- vscode-markdown-toc-config
-	numbering=true
+	numbering=false
 	autoSave=true
 	/vscode-markdown-toc-config -->
 <!-- /vscode-markdown-toc -->
@@ -20,7 +20,7 @@ In this demo project we use avro for:
 * log format.
 * configuration format.
 
-##  1. <a name='Whyavroforwireformat'></a>Why avro for wire format
+## <a name='Whyavroforwireformat'></a>Why avro for wire format
 
 1. Multiple encodings support:
    * binary for efficiency.
@@ -31,7 +31,7 @@ In this demo project we use avro for:
 4. Multiple language support.
 5. Open source.
 
-##  2. <a name='EvolvableRESTendpointswithavro'></a>Evolvable REST endpoints with avro
+## <a name='EvolvableRESTendpointswithavro'></a>Evolvable REST endpoints with avro
 
 Let's implement a JAX-RS endpoint like:
 
@@ -103,7 +103,7 @@ Full source code of above demo [at](https://github.com/zolyfarkas/jaxrs-spf4j-de
 
 Notes: data model validation currenlty applies only to your DTO objects fro your schema project. A JAX_RS spec validator could be implemented to validate your complete REST interface compatibility.
 
-##  3. <a name='Whyavroforlogs'></a>Why avro for logs
+## <a name='Whyavroforlogs'></a>Why avro for logs
 
 * structure. No need to write custom parsers. [See](https://zolyfarkas.github.io/core-schema/avrodoc.html#/schema/org%2Fspf4j%2Fbase%2Favro%2FLogRecord.avsc/org.spf4j.base.avro.LogRecord) for the record structure.
 * efficiency. smaller in size due to binary format, and built in compression.
@@ -156,7 +156,7 @@ For more capabilities like Profiling, Metrics see the [actuator](JaxRsActuator) 
 [1]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\\%22$ref\\%22:\\%22org.spf4j.demo:jaxrs-spf4j-demo-schema:0.6:b\\%22}%22
 [2]: https://demo.spf4j.org/example/records/1?_Accept=application/json;avsc=%22{\\%22type\\%22:\\%22record\\%22,\\%22fields\\%22:[{\\%22name\\%22:\\%22demoRecord\\%22,\\%22type\\%22:{\\%22type\\%22:\\%22record\\%22,\\%22fields\\%22:[{\\%22name\\%22:\\%22name\\%22,\\%22type\\%22:\\%22string\\%22,\\%22default\\%22:\\%22\\%22}]}}]}%22
 
-##  4. <a name='Avroforyourapplicationconfiguration'></a>Avro for your application configuration
+## <a name='Avroforyourapplicationconfiguration'></a>Avro for your application configuration
 
 Application configuration data is often in the form of collections of name-value pairs (.properties, etc). There are better options like YAML or JSON with a schema definition. Avro fits in really well allowing you to have your configuration model evolve compatibly, with the additional benefit of a efficient binary encoding where needed.
 

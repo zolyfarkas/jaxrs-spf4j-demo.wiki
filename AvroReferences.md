@@ -1,14 +1,32 @@
 # Avro schema references and schema repositories
 
-## Introduction
+<!-- vscode-markdown-toc -->
+* 1. [Introduction](#Introduction)
+* 2. [Why avro references](#Whyavroreferences)
+* 3. [Using maven as a schema repository](#Usingmavenasaschemarepository)
+* 4. [Schema development with maven](#Schemadevelopmentwithmaven)
+	* 4.1. [The format](#Theformat)
+	* 4.2. [The version control](#Theversioncontrol)
+	* 4.3. [The project structure](#Theprojectstructure)
+	* 4.4. [The project build lifecle](#Theprojectbuildlifecle)
+	* 4.5. [Versioning](#Versioning)
+	* 4.6. [Avro schema references in avro schemas](#Avroschemareferencesinavroschemas)
+
+<!-- vscode-markdown-toc-config
+	numbering=true
+	autoSave=true
+	/vscode-markdown-toc-config -->
+<!-- /vscode-markdown-toc -->
+
+##  1. <a name='Introduction'></a>Introduction
 
 Avro is one of the many new serialization formats that have been created in the last 20 years. For a good introductions and also a comparison between with probably the 2 most popular alternatives [see](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
 
-## Why avro references
+##  2. <a name='Whyavroreferences'></a>Why avro references
 
 Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with "schema registries" as solutions for this problem. ([see](https://aseigneurin.github.io/2018/08/02/kafka-tutorial-4-avro-and-schema-registry.html) for an example) A schema registry basically maintains a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a larger schema definition. A communication participant, will resolve the id to the actual schema definition using the schema repository and a local cache. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
 
-## Using maven as a schema repository
+##  3. <a name='Usingmavenasaschemarepository'></a>Using maven as a schema repository
 
 Maven is one piece of technology out there that basically does this for java artifacts (binaries, source, javadoc...). There is no reason why maven could not fit the bill for schema's, and I would argue that it is the best choice for a lot of use cases.
 
@@ -22,17 +40,17 @@ Here is some of the advantages I see:
 
 With certain maven repository inplementations like [JFrog Artifactory](https://jfrog.com/artifactory/), you can easilly access individual files (schemas) from within packages without the need to download the entire package.
 
-## Schema development with maven
+##  4. <a name='Schemadevelopmentwithmaven'></a>Schema development with maven
 
-### The format
+###  4.1. <a name='Theformat'></a>The format
 
 Although avro schema's can be written in JSON, most humans will prefer the [avro IDL](https://avro.apache.org/docs/current/idl.html).
 
-### The version control
+###  4.2. <a name='Theversioncontrol'></a>The version control
 
 Like with any piece of software, schema's should be developed using [version control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control). You can also benefit from a code review workflow like Gerrit, PRs. ([see](https://github.com/zolyfarkas/core-schema) for a sample schema project)
 
-### The project structure
+###  4.3. <a name='Theprojectstructure'></a>The project structure
 
 ```text
 /pom.xml -- your maven  project file
@@ -73,7 +91,7 @@ your pom.xml can be as simple as:
 
 ```
 
-### The project build lifecle
+###  4.4. <a name='Theprojectbuildlifecle'></a>The project build lifecle
 
 Additional to the standard JAR lifecycle the following is being executed:
 
@@ -100,7 +118,7 @@ Additional to the standard JAR lifecycle the following is being executed:
 </phases>
 ```
 
-### Versioning
+###  4.5. <a name='Versioning'></a>Versioning
 
 Versioning is identical with the versioning of any other maven project. During the build process every named schema is "stamped" with a unique identifier. The format  of the unique identifier is: [groupId]:[artifactId]:[version]:[localId]. An example id is: "org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3:2"
 
@@ -116,7 +134,7 @@ _pkg=org.spf4j.demo:jaxrs-spf4j-demo-schema:0.3
 
 ```
 
-### Avro schema references in avro schemas
+###  4.6. <a name='Avroschemareferencesinavroschemas'></a>Avro schema references in avro schemas
 
 Currently avro avsc does not have the concept of schema references, but I really feel that this is something that will need to be eventiually added to the avro spec.
 

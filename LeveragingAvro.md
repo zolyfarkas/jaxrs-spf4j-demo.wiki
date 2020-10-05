@@ -33,6 +33,8 @@ In this demo project we use avro for:
 
 ## <a name='EvolvableRESTendpointswithavro'></a>Evolvable REST endpoints with avro
 
+Avro serialized paylod needs to be accompanied by its schema so that it can be deserialized. Since avro schemas can be large, using [avro references](AvroReferences) is a good way in sharing this information between systems. This way each system will be able to resolve and cache the schemas as needed.
+
 Let's implement a JAX-RS endpoint like:
 
 ```java
@@ -52,7 +54,7 @@ Let's try to get some data [from](https://demo.spf4j.org/example/records?_Accept
 
 ![images](images/json-response.png "json response")
 
-As you can observe the writer schema info is provided by the content-schema HTTP header:
+As you can observe the writer schema info (with a [Avro reference](AvroReferences)) is provided by the content-schema HTTP header:
 
 ```text
 Content-Length: 505

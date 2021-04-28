@@ -28,8 +28,9 @@ In this demo project we use avro for:
    * csv for interoperability and debugging.
 2. Extensible. You can add you own metadata to the schema. (@deprecated, @beta, @displayName, ...)
 3. Avro schemas have a Json representation.
-4. Multiple language support.
-5. Open source.
+4. Built in Documentation support. ([see](https://zolyfarkas.github.io/core-schema/avrodoc.html#/) example)
+5. Multiple language support.
+6. Open source.
 
 ## <a name='EvolvableRESTendpointswithavro'></a>Evolvable REST endpoints with avro
 

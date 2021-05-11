@@ -24,7 +24,29 @@ Avro is one of the many new serialization formats that have been created in the 
 
 ## <a name='Whyavroreferences'></a>Why avro references
 
-Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large as such developers came up with "schema registries" as solutions for this problem. ([see](https://aseigneurin.github.io/2018/08/02/kafka-tutorial-4-avro-and-schema-registry.html) for an example) A schema registry basically maintains a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a larger schema definition. A communication participant, will resolve the id to the actual schema definition using the schema repository and a local cache. Aditionally schema repositories might validate backwards compatibility or other schema quality checks.
+Since avro does not have "field tags", the schema used to serialize a message is necessary to read the message. (aka writer schema). Avro schema's can be fairly large and add significant overhead to the [wire format](LeveragingAvro). As such "schema registries" have been created as solutions for this problem. ([see](https://aseigneurin.github.io/2018/08/02/kafka-tutorial-4-avro-and-schema-registry.html) for an example) A schema registry basically maintains a ID <-> schema mapping, that uniquely identifies a schemas. This allows passing a relatively small ID instead of a larger schema definition. A communication participant, will resolve the id to the actual schema definition using the schema repository and a local cache. Aditionally schema repositories can index your schemas,  validate backwards compatibility or other schema quality checks.
+
+Let's look at how this can work:
+
+```json
+{"type":"array",
+ "items":
+   {"type":"record",
+    "name":"TestRecord",
+    "fields":[{"name":"number","type":["long","null"],"default":0}],
+     "id":"testId"}
+ }
+```
+
+can become:
+
+```json
+{"type":"array","items":{"$ref":"testId"}}
+```
+
+Where can this id come from?
+
+One solution is to add it during "release" phase of the schema. I prefer using: "group:artifact:version:schemaId" which makes the schema easily identifiable in a maven repo. (If you chose a maven repo as a schema repo, which I describe in more detail bellow)
 
 ## <a name='Usingmavenasaschemarepository'></a>Using maven as a schema repository
 

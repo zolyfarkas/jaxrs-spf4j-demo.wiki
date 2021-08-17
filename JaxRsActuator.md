@@ -162,10 +162,10 @@ A full example app you can find [at](https://github.com/zolyfarkas/jaxrs-spf4j-d
 
 ### Metrics endpoint
 
-  This endpoint allows you to get to your cluster or node [metrics](https://demo.spf4j.org/metrics/cluster), and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=application/json), [avro binary](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/gc_time?_Accept=text/csv) or [prometheus](https://demo.spf4j.org/metrics?_Accept=text/plain&from=-PT1H)
+  This endpoint allows you to get to your cluster or node [metrics](https://demo.spf4j.org/metrics/cluster), and get them in any format you might need: [json](https://demo.spf4j.org/metrics/cluster/process_gc_time?_Accept=application/json), [avro binary](https://demo.spf4j.org/metrics/cluster/process_gc_time?_Accept=application/avro) or [csv](https://demo.spf4j.org/metrics/cluster/process_gc_time?_Accept=text/csv) or [prometheus](https://demo.spf4j.org/metrics?_Accept=text/plain&from=-PT1H)
 
   You can also query your metrics more precisely:
 
-* [Get the metrics for the last hour.](https://demo.spf4j.org/metrics/cluster/gc_time?from=-PT1H)
-* [Get the metrics for the last 10 hours.](https://demo.spf4j.org/metrics/cluster/gc_time?from=-PT10H)
-* [Get the metrics for the last 10 hours aggregated hourly.](https://demo.spf4j.org/metrics/cluster/gc_time?from=-PT10H&aggDuration=PT1H)
+* [Get the metrics for the last hour.](https://demo.spf4j.org/metrics/cluster/process_gc_time?from=-PT1H)
+* [Get the metrics for the last 10 hours.](https://demo.spf4j.org/metrics/cluster/process_gc_time?from=-PT10H)
+* [Get the metrics for the last 10 hours aggregated hourly.](https://demo.spf4j.org/metrics/cluster/process_gc_time?from=-PT10H&aggDuration=PT1H)

@@ -29,7 +29,7 @@ When a request executes outside of its SLA (let's say 50% of the timeout value) 
 
 To show an example, I created a simple [demo project](https://github.com/zolyfarkas/jaxrs-spf4j-demo) running in GKE and a simulated [slow request](https://demo.spf4j.org/helloResource/slowHello?time=7&_request-id=slowExampleId&_request-timeout=10%20S)(follow the link to simulate it and have some data to look at bellow).
 
-After invoking this Endpoint and have at least a slow request, you can go and retrieve the profile data from the [logs endpoint](https://demo.spf4j.org/logs/cluster?_Accept=application/json&filter=log.trId%3D%3D%22slowExampleId%22%20and%20log.stackSamples.length%20!=%200).
+After invoking this Endpoint and have at least a slow request, you can go and retrieve the profile data from the [profiles endpoint](https://demo.spf4j.org/profiles/cluster/traces/slowExampleId).
 
 And visualize where the time is being spent via:
 
